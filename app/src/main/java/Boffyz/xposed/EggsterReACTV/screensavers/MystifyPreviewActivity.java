@@ -16,5 +16,6 @@ public class MystifyPreviewActivity extends Activity {
             }
         });
         setContentView(view);
+        Immersive.apply(this);
     }
 }

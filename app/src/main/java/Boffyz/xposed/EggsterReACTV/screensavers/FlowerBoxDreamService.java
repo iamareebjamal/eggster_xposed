@@ -8,5 +8,6 @@ public class FlowerBoxDreamService extends DreamService {
         setInteractive(false);
         setFullscreen(true);
         setContentView(new FlowerBoxView(this));
+        Immersive.apply(getWindow());
     }
 }

@@ -9,5 +9,6 @@ public class MystifyDreamService extends DreamService {
         setInteractive(false);
         setFullscreen(true);
         setContentView(new MystifyView(this));
+        Immersive.apply(getWindow());
     }
 }

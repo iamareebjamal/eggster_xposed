@@ -15,5 +15,6 @@ public class FlowerBoxPreviewActivity extends Activity {
             }
         });
         setContentView(view);
+        Immersive.apply(this);
     }
 }

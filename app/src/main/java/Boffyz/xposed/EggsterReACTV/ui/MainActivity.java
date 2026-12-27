@@ -615,11 +615,16 @@ Toast.makeText(
         dialog.setContentView(root);
 
         ThemeManager.styleAboutDialog(root, MainActivity.this);
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            squishMaterialYouAbout(root);
+        }
         ThemeManager.styleAboutRipple(root);
 
-        dialog.getWindow().setLayout(
-                getResources().getDisplayMetrics().widthPixels,
-                FrameLayout.LayoutParams.WRAP_CONTENT);
+        int dlgW = getResources().getDisplayMetrics().widthPixels;
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            dlgW = (int) (dlgW * 0.86f);
+        }
+        dialog.getWindow().setLayout(dlgW, FrameLayout.LayoutParams.WRAP_CONTENT);
 
         ((TextView) root.findViewById(R.id.aboutTv))
                 .setText(Boffyz.xposed.EggsterReACTV.Languages.text(
@@ -644,15 +649,16 @@ Toast.makeText(
             im.setImageDrawable(
                     VectorDrawableCompat.create(getResources(), c.resId, null));
 
-            im.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            int iconSize = (int) TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP, 40,
+                    getResources().getDisplayMetrics());
+            im.setLayoutParams(new LinearLayout.LayoutParams(iconSize, iconSize));
+            im.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
             int padding = (int) TypedValue.applyDimension(
                     TypedValue.COMPLEX_UNIT_DIP,
-                    15,
+                    8,
                     getResources().getDisplayMetrics());
-
             im.setPadding(padding, padding, padding, padding);
 
             setBorderlessBackground(im);
@@ -847,6 +853,40 @@ private AlertDialog.Builder dialogBuilder() {
                     divider.setVisibility(View.VISIBLE);
                 }
             } catch (Throwable ignored) {}
+        }
+    }
+
+
+    private void squishMaterialYouAbout(View root) {
+        float d = getResources().getDisplayMetrics().density;
+        int rowH = Math.round(8 * d);
+        int rowW = Math.round(12 * d);
+
+        TextView aboutTv = (TextView) root.findViewById(R.id.aboutTv);
+        if (aboutTv != null) aboutTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
+        TextView appName = (TextView) root.findViewById(R.id.appName);
+        if (appName != null) appName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f);
+
+        TextView langRow = (TextView) root.findViewById(R.id.languageRow);
+        if (langRow != null) {
+            langRow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13f);
+            langRow.setPadding(rowW, rowH, rowW, rowH);
+        }
+        TextView themeRow = (TextView) root.findViewById(R.id.themeRow);
+        if (themeRow != null) {
+            themeRow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13f);
+            themeRow.setPadding(rowW, rowH, rowW, rowH);
+        }
+        View scroll = root.findViewById(R.id.scroll);
+        if (scroll instanceof ViewGroup) {
+            ViewGroup sg = (ViewGroup) scroll;
+            int p = Math.round(10 * d);
+            if (sg.getChildCount() > 0) sg.getChildAt(0).setPadding(p, p, p, p);
+        }
+        View contacts = root.findViewById(R.id.contactPanel);
+        if (contacts != null) {
+            int p = Math.round(6 * d);
+            contacts.setPadding(p, p, p, p);
         }
     }
 

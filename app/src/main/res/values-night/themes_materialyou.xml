@@ -1,39 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#FFD0BCFF</item>
-        <item name="colorOnPrimary">#FF381E72</item>
-        <item name="colorPrimaryContainer">#FF4F378B</item>
-        <item name="colorOnPrimaryContainer">#FFEADDFF</item>
-        <item name="colorSecondary">#FFCCC2DC</item>
-        <item name="colorOnSecondary">#FF332D41</item>
-        <item name="colorSecondaryContainer">#FF4A4458</item>
-        <item name="colorOnSecondaryContainer">#FFE8DEF8</item>
-        <item name="colorSurface">#FF1C1B1F</item>
-        <item name="colorOnSurface">#FFE6E1E5</item>
-        <item name="colorSurfaceVariant">#FF49454F</item>
-        <item name="colorOnSurfaceVariant">#FFCAC4D0</item>
-        <item name="colorOutline">#FF938F99</item>
-        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
-        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
-        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
-        <item name="android:windowBackground">?attr/colorSurface</item>
+    <!--
+        Dark mode variant of Theme.Eggster.MaterialYou. The palette itself lives in
+        values-night/colors_m3.xml and the shared Base.Theme.Eggster.MaterialYou style;
+        this only switches the system bar icon polarity to light-on-dark.
+    -->
+    <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
         <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
-
-    <style name="ThemeOverlay.Eggster.MaterialYou.Safe">
-        <item name="colorPrimary">#FFD0BCFF</item>
-        <item name="colorOnPrimary">#FF381E72</item>
-        <item name="colorSurface">#FF1C1B1F</item>
-        <item name="colorOnSurface">#FFE6E1E5</item>
-        <item name="colorSurfaceVariant">#FF49454F</item>
-        <item name="colorOnSurfaceVariant">#FFCAC4D0</item>
-        <item name="android:windowBackground">#FF1C1B1F</item>
-    </style>
-
-    <color name="m3_fallback_surface">#FF1C1B1F</color>
-    <color name="m3_fallback_on_surface">#FFE6E1E5</color>
-    <color name="m3_fallback_surface_variant">#FF49454F</color>
-    <color name="m3_fallback_on_surface_variant">#FFCAC4D0</color>
 </resources>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Eggster.MaterialYou.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        android:elevation="0dp"
+        app:popupTheme="@style/ThemeOverlay.Eggster.MaterialYou.Popup"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="8dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="24dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Eggster.MaterialYou.Card.Preview"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:clipToOutline="true">
+
+                <Boffyz.xposed.EggsterReACTV.screensavers.MazeView
+                    android:id="@+id/maze_preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/ss_maze_name"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.ScreenTitle"
+                android:textColor="?attr/colorOnSurface"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/ss_maze_desc"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.ScreenDescription"
+                android:textColor="?attr/colorOnSurfaceVariant"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/ss_maze_sets_header"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.SectionHeader"
+                android:textColor="?attr/colorPrimary"/>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Eggster.MaterialYou.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/maze_sets_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="8dp"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/maze_pictures_button"
+                style="@style/Widget.Eggster.MaterialYou.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/ss_pictures_button"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/ss_settings_header"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.SectionHeader"
+                android:textColor="?attr/colorPrimary"/>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Eggster.MaterialYou.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/maze_speed_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.ControlLabel"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <SeekBar
+                        android:id="@+id/maze_speed_seek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:id="@+id/maze_count_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.ControlLabel"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <SeekBar
+                        android:id="@+id/maze_count_seek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:id="@+id/maze_picsize_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.ControlLabel"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <SeekBar
+                        android:id="@+id/maze_picsize_seek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/ss_maze_size_header"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.SectionHeader"
+                android:textColor="?attr/colorPrimary"/>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Eggster.MaterialYou.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioGroup
+                    android:id="@+id/maze_size_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <RadioButton
+                        android:id="@+id/maze_size_small"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_maze_small"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <RadioButton
+                        android:id="@+id/maze_size_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_maze_medium"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <RadioButton
+                        android:id="@+id/maze_size_large"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_maze_large"
+                        android:textColor="?attr/colorOnSurface"/>
+                </RadioGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/ss_walls_header"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.SectionHeader"
+                android:textColor="?attr/colorPrimary"/>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Eggster.MaterialYou.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioGroup
+                    android:id="@+id/maze_wall_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <RadioButton
+                        android:id="@+id/maze_wall_brick"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_wall_brick"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <RadioButton
+                        android:id="@+id/maze_wall_stone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_wall_stone"
+                        android:textColor="?attr/colorOnSurface"/>
+
+                    <RadioButton
+                        android:id="@+id/maze_wall_ice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_wall_ice"
+                        android:textColor="?attr/colorOnSurface"/>
+                </RadioGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/maze_preview_button"
+                style="@style/Widget.Eggster.MaterialYou.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/ss_preview_button"/>
+
+            <Button
+                android:id="@+id/maze_dream_button"
+                style="@style/Widget.Eggster.MaterialYou.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/ss_dream_button"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/ss_maze_dream_hint"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.Caption"
+                android:textColor="?attr/colorOnSurfaceVariant"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

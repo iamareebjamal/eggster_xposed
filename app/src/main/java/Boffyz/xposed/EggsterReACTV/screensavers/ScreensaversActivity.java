@@ -34,18 +34,28 @@ public class ScreensaversActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_screensaver_hub);
-        Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
-        ThemeManager.killIosRipples(getWindow().getDecorView());
-        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
-        clearIosRipple();
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            setContentView(R.layout.activity_screensaver_hub_material_you);
+        } else {
+            setContentView(R.layout.activity_screensaver_hub);
+            Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
+            ThemeManager.killIosRipples(getWindow().getDecorView());
+            getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
+            clearIosRipple();
+        }
 
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        ThemeManager.styleToolbar(toolbar);
+        if (!materialYou) {
+            ThemeManager.styleToolbar(toolbar);
+        }
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_title);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(toolbar);
         }
 
         ThemeManager.styleRow(findViewById(R.id.hub_flying));

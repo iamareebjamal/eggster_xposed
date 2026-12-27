@@ -35,13 +35,21 @@ public class MystifySettingsActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle b) {
         ThemeManager.apply(this);
         super.onCreate(b);
-        setContentView(R.layout.activity_mystify);
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
+        if (materialYou) {
+            setContentView(R.layout.activity_mystify_material_you);
+        } else {
+            setContentView(R.layout.activity_mystify);
+        }
         prefs = new MystifyPrefs(this);
         Toolbar tb = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(tb);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_mystify_name);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(tb);
         }
         preview = (MystifyView) findViewById(R.id.preview);
         setupSliders();

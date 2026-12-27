@@ -85,6 +85,18 @@ public final class ThemeManager {
                 .edit().putString(KEY_THEME, normalize(id)).apply();
     }
 
+    public static boolean isMaterialYou(Context context) {
+        return MATERIAL_YOU.equals(getThemeId(context));
+    }
+
+    /** Creates a checkbox using the Material You control on that theme and the original widget elsewhere. */
+    public static android.widget.CheckBox createCheckBox(Context context) {
+        if (isMaterialYou(context)) {
+            return new com.google.android.material.checkbox.MaterialCheckBox(context);
+        }
+        return new android.widget.CheckBox(context);
+    }
+
     public static int currentIndex(Context context) {
         String current = getThemeId(context);
         String[] all = ids();
@@ -210,13 +222,21 @@ public final class ThemeManager {
             toolbar.setElevation(4f * context.getResources().getDisplayMetrics().density);
         } else if (MATERIAL_YOU.equals(id)) {
             int surface = safeColor(toolbar,
-                    com.google.android.material.R.attr.colorSurface, 0xFFFFFBFE);
+                    com.google.android.material.R.attr.colorSurface, 0xFFFEF7FF);
             int onSurface = safeColor(toolbar,
-                    com.google.android.material.R.attr.colorOnSurface, 0xFF1C1B1F);
+                    com.google.android.material.R.attr.colorOnSurface, 0xFF1D1B20);
+            int onSurfaceVariant = safeColor(toolbar,
+                    com.google.android.material.R.attr.colorOnSurfaceVariant, 0xFF49454F);
             toolbar.setBackgroundColor(surface);
+            try {
+                toolbar.setTitleTextAppearance(context,
+                        R.style.TextAppearance_Eggster_MaterialYou_TitleLarge);
+                toolbar.setSubtitleTextAppearance(context,
+                        R.style.TextAppearance_Eggster_MaterialYou_TitleMedium);
+            } catch (Throwable ignored) {}
             toolbar.setTitleTextColor(onSurface);
             toolbar.setElevation(0f);
-            overflowTint = onSurface;
+            overflowTint = onSurfaceVariant;
         } else if (CANDYCANE.equals(id)) {
             toolbar.setBackgroundResource(R.drawable.candy_toolbar);
             toolbar.setTitleTextColor(Color.WHITE);
@@ -250,6 +270,15 @@ public final class ThemeManager {
             if (navIcon != null) {
                 navIcon.setTint(IOS7.equals(id) ? 0xFF007AFF : Color.WHITE);
                 toolbar.setNavigationIcon(navIcon);
+            }
+        } else if (MATERIAL_YOU.equals(id)) {
+            Drawable navIcon = toolbar.getNavigationIcon();
+            if (navIcon != null) {
+                int onSurface = safeColor(toolbar,
+                        com.google.android.material.R.attr.colorOnSurface, 0xFF1D1B20);
+                Drawable tinted = navIcon.mutate();
+                tinted.setTint(onSurface);
+                toolbar.setNavigationIcon(tinted);
             }
         }
     }
@@ -298,14 +327,24 @@ public final class ThemeManager {
         } else if (MATERIAL_YOU.equals(id)) {
             if (scroll != null) scroll.setBackgroundResource(R.drawable.m3_dialog_bg);
             if (contacts != null) contacts.setBackgroundResource(R.drawable.m3_dialog_bg);
-            int surfaceVariant = safeColor(root,
-                    com.google.android.material.R.attr.colorSurfaceVariant, 0xFFE7E0EC);
             int onSurface = safeColor(root,
-                    com.google.android.material.R.attr.colorOnSurface, 0xFF1C1B1F);
+                    com.google.android.material.R.attr.colorOnSurface, 0xFF1D1B20);
             int onSurfaceVariant = safeColor(root,
                     com.google.android.material.R.attr.colorOnSurfaceVariant, 0xFF49454F);
-            if (langRow != null) { langRow.setBackgroundColor(surfaceVariant); langRow.setTextColor(onSurface); }
-            if (themeRow != null) { themeRow.setBackgroundColor(surfaceVariant); themeRow.setTextColor(onSurface); }
+            int onSecondaryContainer = safeColor(root,
+                    com.google.android.material.R.attr.colorOnSecondaryContainer, 0xFF1D192B);
+            TextView appName = (TextView) root.findViewById(R.id.appName);
+            if (appName != null) {
+                appName.setTextAppearance(context, R.style.TextAppearance_Eggster_MaterialYou_TitleLarge);
+                appName.setTextColor(onSurface);
+            }
+            TextView aboutTv = (TextView) root.findViewById(R.id.aboutTv);
+            if (aboutTv != null) {
+                aboutTv.setTextAppearance(context, R.style.TextAppearance_Eggster_MaterialYou_BodyMedium);
+                aboutTv.setTextColor(onSurface);
+            }
+            if (langRow != null) styleM3DialogRow(langRow, onSecondaryContainer);
+            if (themeRow != null) styleM3DialogRow(themeRow, onSecondaryContainer);
             iconTint = onSurfaceVariant;
         } else if (CANDYCANE.equals(id)) {
             if (scroll != null) scroll.setBackgroundResource(R.drawable.candy_dialog_bg);
@@ -450,13 +489,25 @@ public final class ThemeManager {
             return R.style.ThemeOverlay_AppCompat_Light;
         }
         if (MATERIAL_YOU.equals(id)) {
-            int night = context.getResources().getConfiguration().uiMode
-                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
-            return night == android.content.res.Configuration.UI_MODE_NIGHT_YES
-                    ? R.style.ThemeOverlay_Eggster_Popup_Holo
-                    : R.style.ThemeOverlay_AppCompat_Light;
+            return R.style.ThemeOverlay_Eggster_MaterialYou_Popup;
         }
         return R.style.ThemeOverlay_Eggster_Popup_Holo;
+    }
+
+    private static void styleM3DialogRow(TextView row, int textColor) {
+        row.setBackgroundResource(R.drawable.m3_dialog_row_bg);
+        row.setTextAppearance(row.getContext(), R.style.TextAppearance_Eggster_MaterialYou_LabelLarge);
+        row.setTextColor(textColor);
+        float density = row.getResources().getDisplayMetrics().density;
+        int marginH = Math.round(12 * density);
+        int marginBottom = Math.round(8 * density);
+        ViewGroup.LayoutParams lp = row.getLayoutParams();
+        if (lp instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
+            mlp.setMargins(marginH, 0, marginH, marginBottom);
+            row.setLayoutParams(mlp);
+        }
+        row.setMinimumHeight(Math.round(48 * density));
     }
 
 }

@@ -76,21 +76,31 @@ public class FlyingSettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_screensavers);
-        Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
-        ThemeManager.killIosRipples(getWindow().getDecorView());
-        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
-        findViewById(android.R.id.content).post(new Runnable() {
-            @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
-        });
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            setContentView(R.layout.activity_screensavers_material_you);
+        } else {
+            setContentView(R.layout.activity_screensavers);
+            Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
+            ThemeManager.killIosRipples(getWindow().getDecorView());
+            getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
+            findViewById(android.R.id.content).post(new Runnable() {
+                @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
+            });
+        }
         prefs = new ScreensaverPrefs(this);
 
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        ThemeManager.styleToolbar(toolbar);
+        if (!materialYou) {
+            ThemeManager.styleToolbar(toolbar);
+        }
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_saver_name);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(toolbar);
         }
 
         preview = (FlyingView) findViewById(R.id.preview);
@@ -131,7 +141,7 @@ public class FlyingSettingsActivity extends AppCompatActivity {
         final LinearLayout container = (LinearLayout) findViewById(R.id.sets_container);
         final Set<String> selected = prefs.getSets();
         for (final String setId : SpriteLibrary.SET_IDS) {
-            final CheckBox box = new CheckBox(this);
+            final CheckBox box = ThemeManager.createCheckBox(this);
             box.setText(SpriteLibrary.labelRes(setId));
             if (SpriteLibrary.CUSTOM.equals(setId)) {
                 customBox = box;

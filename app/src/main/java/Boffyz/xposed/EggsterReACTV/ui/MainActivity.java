@@ -74,7 +74,11 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        setContentView(R.layout.activity_main);
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            setContentView(R.layout.activity_main_material_you);
+        } else {
+            setContentView(R.layout.activity_main);
+        }
         ThemeManager.killIosRipples(getWindow().getDecorView());
         getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
 
@@ -120,8 +124,11 @@ public class MainActivity extends AppCompatActivity {
 
 
         // "Extras" section (banner) at the bottom of the list
+        int footerLayout = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))
+                ? R.layout.extras_footer_material_you
+                : R.layout.extras_footer;
         View extrasFooter = getLayoutInflater().inflate(
-                R.layout.extras_footer, eggList, false);
+                footerLayout, eggList, false);
 
         eggList.addFooterView(extrasFooter, null, false);
 

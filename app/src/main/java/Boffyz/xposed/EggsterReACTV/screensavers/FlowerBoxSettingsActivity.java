@@ -34,13 +34,21 @@ public class FlowerBoxSettingsActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle b) {
         ThemeManager.apply(this);
         super.onCreate(b);
-        setContentView(R.layout.activity_flowerbox);
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
+        if (materialYou) {
+            setContentView(R.layout.activity_flowerbox_material_you);
+        } else {
+            setContentView(R.layout.activity_flowerbox);
+        }
         prefs = new FlowerBoxPrefs(this);
         Toolbar tb = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(tb);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_flowerbox_name);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(tb);
         }
         preview = (FlowerBoxView) findViewById(R.id.preview);
         setupSliders();

@@ -51,13 +51,21 @@ public class ScreensaverPicturesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_screensaver_pictures);
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
+        if (materialYou) {
+            setContentView(R.layout.activity_screensaver_pictures_material_you);
+        } else {
+            setContentView(R.layout.activity_screensaver_pictures);
+        }
 
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_pictures_title);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(toolbar);
         }
 
         listContainer = (LinearLayout) findViewById(R.id.pictures_list);
@@ -134,10 +142,13 @@ public class ScreensaverPicturesActivity extends AppCompatActivity {
         emptyView.setVisibility(files.isEmpty() ? View.VISIBLE : View.GONE);
 
         final LayoutInflater inflater = LayoutInflater.from(this);
+        final int itemLayout = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))
+                ? R.layout.item_custom_picture_material_you
+                : R.layout.item_custom_picture;
         int number = 0;
         for (final File file : files) {
             number++;
-            final View row = inflater.inflate(R.layout.item_custom_picture, listContainer, false);
+            final View row = inflater.inflate(itemLayout, listContainer, false);
             ((TextView) row.findViewById(R.id.picture_name))
                     .setText(getString(R.string.ss_picture_item, number));
 

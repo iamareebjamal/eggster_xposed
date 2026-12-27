@@ -70,6 +70,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
             layoutRes = R.layout.item_easter_egg_ios7;
         } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_ios7_dark;
+        } else if (ThemeManager.MATERIAL_YOU.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_material_you;
         }
 
         if (convertView == null) {
@@ -98,7 +100,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
             convertView.setBackgroundResource(R.drawable.ios7_row_selector);
         } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.ios7_dark_row_selector);
-        } else {
+        } else if (!ThemeManager.MATERIAL_YOU.equals(themeId)) {
+            // Material You rows are MaterialCardViews and keep their own card background.
             convertView.setBackgroundResource(0);
         }
 

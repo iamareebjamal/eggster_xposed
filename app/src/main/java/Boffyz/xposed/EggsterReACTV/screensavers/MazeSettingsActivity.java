@@ -67,20 +67,30 @@ public class MazeSettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_maze_settings);
-        ThemeManager.killIosRipples(getWindow().getDecorView());
-        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
-        findViewById(android.R.id.content).post(new Runnable() {
-            @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
-        });
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            setContentView(R.layout.activity_maze_settings_material_you);
+        } else {
+            setContentView(R.layout.activity_maze_settings);
+            ThemeManager.killIosRipples(getWindow().getDecorView());
+            getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
+            findViewById(android.R.id.content).post(new Runnable() {
+                @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
+            });
+        }
         prefs = new MazePrefs(this);
 
+        final boolean materialYou = ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this));
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        ThemeManager.styleToolbar(toolbar);
+        if (!materialYou) {
+            ThemeManager.styleToolbar(toolbar);
+        }
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_maze_name);
+        }
+        if (materialYou) {
+            ThemeManager.styleToolbar(toolbar);
         }
 
         preview = (MazeView) findViewById(R.id.maze_preview);
@@ -121,7 +131,7 @@ public class MazeSettingsActivity extends AppCompatActivity {
             if (SpriteLibrary.DOTS.equals(setId)) {
                 continue; // plain dots make no sense as pictures in a maze
             }
-            final CheckBox box = new CheckBox(this);
+            final CheckBox box = ThemeManager.createCheckBox(this);
             box.setText(SpriteLibrary.labelRes(setId));
             if (SpriteLibrary.CUSTOM.equals(setId)) {
                 customBox = box;

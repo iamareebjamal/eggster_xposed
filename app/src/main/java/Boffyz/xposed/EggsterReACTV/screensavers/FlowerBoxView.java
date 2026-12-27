@@ -27,6 +27,7 @@ public class FlowerBoxView extends View {
     private final int[] faceOrder = {0, 1, 2, 3, 4, 5};
 
     private int speed = 4;
+    private int morphSpeed = 5;
     private int fps = 24;
     private int frameMs = 41;
     private float bloom = 0.7f;
@@ -61,6 +62,7 @@ public class FlowerBoxView extends View {
         frameMs = Math.max(8, 1000 / Math.max(1, fps));
         bloom = p.getBloom() / 100f;
         colorSpeed = p.getColorSpeed();
+        morphSpeed = p.getMorphSpeed();
         invalidate();
     }
 

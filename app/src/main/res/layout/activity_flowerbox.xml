@@ -63,6 +63,9 @@
             <TextView android:id="@+id/bloom_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp"/>
             <SeekBar android:id="@+id/bloom_seek" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 
+            <TextView android:id="@+id/morph_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp"/>
+            <SeekBar android:id="@+id/morph_seek" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
             <TextView android:id="@+id/color_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp"/>
             <SeekBar android:id="@+id/color_seek" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 

@@ -95,4 +95,5 @@
     <string name="ss_flowerbox_fps">Frame rate: %1$d fps</string>
     <string name="ss_flowerbox_bloom">Bloom amount: %1$d</string>
     <string name="ss_flowerbox_color">Colour speed: %1$d</string>
+    <string name="ss_flowerbox_morph">Morph speed: %1$d</string>
 </resources>

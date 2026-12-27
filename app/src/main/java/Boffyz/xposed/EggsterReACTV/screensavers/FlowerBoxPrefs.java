@@ -18,4 +18,7 @@ public final class FlowerBoxPrefs {
     public int getColorSpeed() { return clamp(prefs.getInt("color_speed", 5), 0, 10); }
     public void setColorSpeed(int v) { prefs.edit().putInt("color_speed", clamp(v, 0, 10)).apply(); }
     private static int clamp(int v, int min, int max) { return Math.max(min, Math.min(max, v)); }
+
+    public int getMorphSpeed() { return clamp(prefs.getInt("morph_speed", 5), 0, 10); }
+    public void setMorphSpeed(int v) { prefs.edit().putInt("morph_speed", clamp(v, 0, 10)).apply(); }
 }

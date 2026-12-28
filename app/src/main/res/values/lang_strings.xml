@@ -4,7 +4,7 @@
     <string name="lang_toast">Language: %1$s</string>
     <string name="lang_system">System default</string>
     <string name="lang_dialog_title">Language</string>
-    <string name="xposed_not_enabled">Xposed Module isn\'t enabled</string>
+    <string name="xposed_not_enabled">Xposed Module isn\'t enabled, click on the icons to preview them</string>
     <string name="xposed_enable">Enable</string>
     <string name="no_app_handles">No app can handle it! Oooh!</string>
     <string name="warn_title">Warning</string>

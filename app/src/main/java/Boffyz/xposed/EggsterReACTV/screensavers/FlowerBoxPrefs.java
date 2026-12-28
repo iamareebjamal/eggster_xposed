@@ -9,16 +9,52 @@ public final class FlowerBoxPrefs {
     public FlowerBoxPrefs(Context context) {
         prefs = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
-    public int getSpeed() { return clamp(prefs.getInt("speed", 4), 1, 15); }
-    public void setSpeed(int v) { prefs.edit().putInt("speed", clamp(v, 1, 15)).apply(); }
-    public int getFps() { return clamp(prefs.getInt("fps", 24), 10, 60); }
-    public void setFps(int v) { prefs.edit().putInt("fps", clamp(v, 10, 60)).apply(); }
-    public int getBloom() { return clamp(prefs.getInt("bloom", 70), 0, 150); }
-    public void setBloom(int v) { prefs.edit().putInt("bloom", clamp(v, 0, 150)).apply(); }
-    public int getColorSpeed() { return clamp(prefs.getInt("color_speed", 5), 0, 10); }
-    public void setColorSpeed(int v) { prefs.edit().putInt("color_speed", clamp(v, 0, 10)).apply(); }
-    private static int clamp(int v, int min, int max) { return Math.max(min, Math.min(max, v)); }
-
-    public int getMorphSpeed() { return clamp(prefs.getInt("morph_speed", 5), 0, 10); }
-    public void setMorphSpeed(int v) { prefs.edit().putInt("morph_speed", clamp(v, 0, 10)).apply(); }
+    public int getSpeed() {
+        return ScreensaverSettings.clamp(prefs.getInt("speed", ScreensaverSettings.FLOWER_SPEED_DEFAULT),
+                ScreensaverSettings.FLOWER_SPEED_MIN, ScreensaverSettings.FLOWER_SPEED_MAX);
+    }
+    public void setSpeed(int v) {
+        prefs.edit().putInt("speed", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_SPEED_MIN, ScreensaverSettings.FLOWER_SPEED_MAX)).apply();
+    }
+    public int getFps() {
+        return ScreensaverSettings.clamp(prefs.getInt("fps", ScreensaverSettings.FLOWER_FPS_DEFAULT),
+                ScreensaverSettings.FLOWER_FPS_MIN, ScreensaverSettings.FLOWER_FPS_MAX);
+    }
+    public void setFps(int v) {
+        prefs.edit().putInt("fps", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_FPS_MIN, ScreensaverSettings.FLOWER_FPS_MAX)).apply();
+    }
+    public int getBloom() {
+        return ScreensaverSettings.clamp(prefs.getInt("bloom", ScreensaverSettings.FLOWER_BLOOM_DEFAULT),
+                ScreensaverSettings.FLOWER_BLOOM_MIN, ScreensaverSettings.FLOWER_BLOOM_MAX);
+    }
+    public void setBloom(int v) {
+        prefs.edit().putInt("bloom", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_BLOOM_MIN, ScreensaverSettings.FLOWER_BLOOM_MAX)).apply();
+    }
+    public int getColorSpeed() {
+        return ScreensaverSettings.clamp(prefs.getInt("color_speed", ScreensaverSettings.FLOWER_COLOR_DEFAULT),
+                ScreensaverSettings.FLOWER_COLOR_MIN, ScreensaverSettings.FLOWER_COLOR_MAX);
+    }
+    public void setColorSpeed(int v) {
+        prefs.edit().putInt("color_speed", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_COLOR_MIN, ScreensaverSettings.FLOWER_COLOR_MAX)).apply();
+    }
+    public int getMorphSpeed() {
+        return ScreensaverSettings.clamp(prefs.getInt("morph_speed", ScreensaverSettings.FLOWER_MORPH_DEFAULT),
+                ScreensaverSettings.FLOWER_MORPH_MIN, ScreensaverSettings.FLOWER_MORPH_MAX);
+    }
+    public void setMorphSpeed(int v) {
+        prefs.edit().putInt("morph_speed", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_MORPH_MIN, ScreensaverSettings.FLOWER_MORPH_MAX)).apply();
+    }
+    public int getSize() {
+        return ScreensaverSettings.clamp(prefs.getInt("size", ScreensaverSettings.FLOWER_SIZE_DEFAULT),
+                ScreensaverSettings.FLOWER_SIZE_MIN, ScreensaverSettings.FLOWER_SIZE_MAX);
+    }
+    public void setSize(int v) {
+        prefs.edit().putInt("size", ScreensaverSettings.clamp(v,
+                ScreensaverSettings.FLOWER_SIZE_MIN, ScreensaverSettings.FLOWER_SIZE_MAX)).apply();
+    }
 }

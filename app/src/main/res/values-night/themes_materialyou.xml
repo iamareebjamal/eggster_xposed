@@ -6,6 +6,11 @@
         this only switches the system bar icon polarity to light-on-dark.
     -->
     <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
         <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowLightStatusBar">false</item>

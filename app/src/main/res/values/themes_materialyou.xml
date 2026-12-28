@@ -153,6 +153,11 @@
         values-night overrides this with dark surface bars and light icons.
     -->
     <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
         <item name="android:statusBarColor">?attr/colorOnSurface</item>
         <item name="android:navigationBarColor">?attr/colorOnSurface</item>
         <item name="android:windowLightStatusBar">false</item>
@@ -165,6 +170,11 @@
         Colors come from @color/m3_* so this single overlay covers both day and night.
     -->
     <style name="ThemeOverlay.Eggster.MaterialYou.Safe" parent="">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
         <item name="colorPrimary">@color/m3_primary</item>
         <item name="colorOnPrimary">@color/m3_on_primary</item>
         <item name="colorPrimaryContainer">@color/m3_primary_container</item>
@@ -211,9 +221,6 @@
         <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
         <item name="colorOutline">@color/m3_outline</item>
         <item name="colorOutlineVariant">@color/m3_outline_variant</item>
-        <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
-        <item name="colorControlActivated">?attr/colorPrimary</item>
-        <item name="colorControlHighlight">@color/m3_ripple</item>
         <item name="colorAccent">?attr/colorSecondary</item>
         <item name="android:textColorPrimary">?attr/colorOnSurface</item>
         <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>

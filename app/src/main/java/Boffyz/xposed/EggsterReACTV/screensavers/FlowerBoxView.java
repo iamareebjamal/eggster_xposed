@@ -31,6 +31,7 @@ public class FlowerBoxView extends View {
     private int fps = 24;
     private int frameMs = 41;
     private float bloom = 0.7f;
+    private float sizeScale = 1f;
     private float colorSpeed = 5f;
 
     private float density = 1f;
@@ -61,6 +62,7 @@ public class FlowerBoxView extends View {
         fps = p.getFps();
         frameMs = Math.max(8, 1000 / Math.max(1, fps));
         bloom = p.getBloom() / 100f;
+        sizeScale = p.getSize() / 100f;
         colorSpeed = p.getColorSpeed();
         morphSpeed = p.getMorphSpeed();
         invalidate();
@@ -104,7 +106,7 @@ public class FlowerBoxView extends View {
         boxX += velX * dt;
         boxY += velY * dt;
 
-        float bounceR = Math.min(w, h) * 0.22f;
+        float bounceR = Math.min(w, h) * 0.22f * sizeScale;
         if (boxX - bounceR < 0) { boxX = bounceR; velX = Math.abs(velX); }
         if (boxX + bounceR > w) { boxX = w - bounceR; velX = -Math.abs(velX); }
         if (boxY - bounceR < 0) { boxY = bounceR; velY = Math.abs(velY); }
@@ -118,7 +120,7 @@ public class FlowerBoxView extends View {
         float cy = (float) Math.cos(rotY), syr = (float) Math.sin(rotY);
         float cx = (float) Math.cos(rotX), sxr = (float) Math.sin(rotX);
 
-        float focal = Math.min(w, h) * 0.44f;
+        float focal = Math.min(w, h) * 0.44f * sizeScale;
         float camDist = 4.2f;
 
         for (int f = 0; f < 6; f++) {

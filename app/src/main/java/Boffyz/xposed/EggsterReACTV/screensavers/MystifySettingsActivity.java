@@ -17,10 +17,10 @@ import Boffyz.xposed.EggsterReACTV.R;
 import Boffyz.xposed.EggsterReACTV.ThemeManager;
 
 public class MystifySettingsActivity extends AppCompatActivity {
-    private static final int SPEED_MIN = 1, SPEED_MAX = 20;
-    private static final int SHAPES_MIN = 1, SHAPES_MAX = 4;
-    private static final int TRAIL_MIN = 4, TRAIL_MAX = 30;
-    private static final int FPS_MIN = 10, FPS_MAX = 60;
+    private static final int SPEED_MIN = ScreensaverSettings.MYSTIFY_SPEED_MIN, SPEED_MAX = ScreensaverSettings.MYSTIFY_SPEED_MAX;
+    private static final int SHAPES_MIN = ScreensaverSettings.MYSTIFY_SHAPES_MIN, SHAPES_MAX = ScreensaverSettings.MYSTIFY_SHAPES_MAX;
+    private static final int TRAIL_MIN = ScreensaverSettings.MYSTIFY_TRAIL_MIN, TRAIL_MAX = ScreensaverSettings.MYSTIFY_TRAIL_MAX;
+    private static final int FPS_MIN = ScreensaverSettings.MYSTIFY_FPS_MIN, FPS_MAX = ScreensaverSettings.MYSTIFY_FPS_MAX;
 
     private MystifyPrefs prefs;
     private MystifyView preview;

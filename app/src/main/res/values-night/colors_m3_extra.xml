@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="m3_checkbox_on">#FFD0BCFF</color>
+    <color name="m3_checkbox_off">#FFCAC4D0</color>
+    <color name="m3_color_control_normal">#FFCAC4D0</color>
+    <color name="m3_color_control_activated">#FFD0BCFF</color>
+    <color name="m3_color_control_highlight">#33D0BCFF</color>
+</resources>

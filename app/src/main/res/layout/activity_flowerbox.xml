@@ -68,6 +68,17 @@
 
             <TextView android:id="@+id/color_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp"/>
             <SeekBar android:id="@+id/color_seek" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/size_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="14sp"/>
+
+            <SeekBar
+                android:id="@+id/size_seek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
             <Button android:id="@+id/preview_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/ss_preview_button"/>
             <Button android:id="@+id/dream_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ss_dream_button"/>

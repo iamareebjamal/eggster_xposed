@@ -16,10 +16,11 @@ import Boffyz.xposed.EggsterReACTV.R;
 import Boffyz.xposed.EggsterReACTV.ThemeManager;
 
 public class FlowerBoxSettingsActivity extends AppCompatActivity {
-    private static final int SPEED_MIN = 1, SPEED_MAX = 15;
-    private static final int FPS_MIN = 10, FPS_MAX = 60;
-    private static final int BLOOM_MIN = 0, BLOOM_MAX = 150;
-    private static final int COLOR_MIN = 0, COLOR_MAX = 10;
+    private static final int SPEED_MIN = ScreensaverSettings.FLOWER_SPEED_MIN, SPEED_MAX = ScreensaverSettings.FLOWER_SPEED_MAX;
+    private static final int FPS_MIN = ScreensaverSettings.FLOWER_FPS_MIN, FPS_MAX = ScreensaverSettings.FLOWER_FPS_MAX;
+    private static final int BLOOM_MIN = ScreensaverSettings.FLOWER_BLOOM_MIN, BLOOM_MAX = ScreensaverSettings.FLOWER_BLOOM_MAX;
+    private static final int COLOR_MIN = ScreensaverSettings.FLOWER_COLOR_MIN, COLOR_MAX = ScreensaverSettings.FLOWER_COLOR_MAX;
+    private static final int SIZE_MIN = ScreensaverSettings.FLOWER_SIZE_MIN, SIZE_MAX = ScreensaverSettings.FLOWER_SIZE_MAX;
 
     private FlowerBoxPrefs prefs;
     private FlowerBoxView preview;
@@ -121,6 +122,23 @@ public class FlowerBoxSettingsActivity extends AppCompatActivity {
                     int v = p;
                     prefs.setMorphSpeed(v);
                     morphLabel.setText(getString(R.string.ss_flowerbox_morph, v));
+                    preview.reload();
+                }
+            });
+        }
+
+    
+        final TextView sizeLabel = (TextView) findViewById(R.id.size_label);
+        final SeekBar sizeSeek = (SeekBar) findViewById(R.id.size_seek);
+        if (sizeLabel != null && sizeSeek != null) {
+            sizeSeek.setMax(SIZE_MAX - SIZE_MIN);
+            sizeSeek.setProgress(prefs.getSize() - SIZE_MIN);
+            sizeLabel.setText(getString(R.string.ss_flowerbox_size, prefs.getSize()));
+            sizeSeek.setOnSeekBarChangeListener(new SL() {
+                @Override void onValue(int p) {
+                    int v = SIZE_MIN + p;
+                    prefs.setSize(v);
+                    sizeLabel.setText(getString(R.string.ss_flowerbox_size, v));
                     preview.reload();
                 }
             });

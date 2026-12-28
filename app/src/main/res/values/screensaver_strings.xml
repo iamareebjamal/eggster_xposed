@@ -88,12 +88,14 @@
     <string name="ss_mystify_palette_rainbow">Rainbow</string>
     <string name="ss_dream_unavailable">Could not open screen saver settings</string>
     <string name="ss_mystify_fps">Frame rate: %1$d fps</string>
-    <string name="ss_flowerbox_name">3D Flower Box (Windows 98)</string>
-    <string name="ss_flowerbox_summary">Checkered cube that blooms into a spiky flower</string>
-    <string name="ss_flowerbox_desc">Recreates the classic Windows 98 3D Flower Box: a tumbling checkered cube that swells into a ball and blooms into petals, with cycling colours.</string>
+    <!-- Flying Though Space and 3D Maze -->
+    <string name="ss_flowerbox_name">3D Flower Box</string>
+    <string name="ss_flowerbox_summary">Checkered cube that morphs into a spiky flower</string>
+    <string name="ss_flowerbox_desc">Recreates the classic 3D Flower Box screensaver: a tumbling checkered cube that morphs into a cube and blooms into petals, with cycling colours.</string>
     <string name="ss_flowerbox_speed">Speed: %1$d</string>
     <string name="ss_flowerbox_fps">Frame rate: %1$d fps</string>
     <string name="ss_flowerbox_bloom">Bloom amount: %1$d</string>
     <string name="ss_flowerbox_color">Colour speed: %1$d</string>
     <string name="ss_flowerbox_morph">Morph speed: %1$d</string>
+    <string name="ss_flowerbox_size">Size: %1$d%%</string>
 </resources>

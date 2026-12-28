@@ -110,20 +110,21 @@ public class FlowerBoxSettingsActivity extends AppCompatActivity {
                 preview.reload();
             }
         });
-    
         final TextView morphLabel = (TextView) findViewById(R.id.morph_label);
         final SeekBar morphSeek = (SeekBar) findViewById(R.id.morph_seek);
-        morphSeek.setMax(10);
-        morphSeek.setProgress(prefs.getMorphSpeed());
-        morphLabel.setText(getString(R.string.ss_flowerbox_morph, prefs.getMorphSpeed()));
-        morphSeek.setOnSeekBarChangeListener(new SL() {
-            @Override void onValue(int p) {
-                int v = p;
-                prefs.setMorphSpeed(v);
-                morphLabel.setText(getString(R.string.ss_flowerbox_morph, v));
-                preview.reload();
-            }
-        });
+        if (morphLabel != null && morphSeek != null) {
+            morphSeek.setMax(10);
+            morphSeek.setProgress(prefs.getMorphSpeed());
+            morphLabel.setText(getString(R.string.ss_flowerbox_morph, prefs.getMorphSpeed()));
+            morphSeek.setOnSeekBarChangeListener(new SL() {
+                @Override void onValue(int p) {
+                    int v = p;
+                    prefs.setMorphSpeed(v);
+                    morphLabel.setText(getString(R.string.ss_flowerbox_morph, v));
+                    preview.reload();
+                }
+            });
+        }
 
     }
 

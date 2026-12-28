@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Extras row -->
+    <!-- extras row -->
     <string name="extras_screensavers_title">Screensavers</string>
     <string name="extras_screensavers_summary">really cool stuff</string>
 
-    <!-- Flying Though Space and 3D Maze -->
+    <!-- 3D maze -->
     <string name="ss_flying_summary">Egg pictures fly toward you through space</string>
     <string name="ss_maze_name">3D Maze</string>
-    <string name="ss_maze_summary">Walk a brick maze, with egg pictures along the way</string>
+    <string name="ss_maze_summary">Walk though a brick maze, with egg pictures along the way</string>
     <string name="ss_maze_desc">Walk through a maze in first person, like the old Windows screensaver. The pictures you pass are from the app, or your own.</string>
     <string name="ss_maze_sets_header">Pictures in the maze</string>
     <string name="ss_maze_speed">Walking speed: %1$d</string>
@@ -24,10 +24,10 @@
     <string name="ss_maze_dream_hint">This opens Android\'s own screensaver settings. Choose 3D Maze (Eggster) there.</string>
     <string name="ss_maze_dream_label">3D Maze (Eggster)</string>
 
-    <!-- Settings -->
+    <!-- flying through space -->
     <string name="ss_title">Screensavers</string>
     <string name="ss_saver_name">Flying Through Space</string>
-    <string name="ss_saver_desc">The classic flying-through-space screensaver, but the stars can be any of the pictures inside this app. Pick what flies, preview it here, then use it as your phone\'s screensaver.</string>
+    <string name="ss_saver_desc">The classic flying-through-space screensaver, but the stars can be any of the pictures inside this app. Pick what flies, preview it here, then use it as your phone\'s screensaver</string>
     <string name="ss_sprites_header">What flies</string>
     <string name="ss_set_dots">Plain dots (the classic stars)</string>
     <string name="ss_set_custom">My pictures</string>
@@ -73,7 +73,7 @@
     <string name="ss_more_soon">🌌</string>
     <string name="ss_dream_missing">This phone has no screensaver settings page :(</string>
 
-    <!-- Mystify -->
+    <!-- mystify -->
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
     <string name="ss_mystify_name">Mystify</string>
     <string name="ss_mystify_summary">Classic bouncing lines with fading trails</string>
@@ -86,9 +86,10 @@
     <string name="ss_mystify_palette_terminal">Terminal green</string>
     <string name="ss_mystify_palette_fire">Fire (orange &amp; yellow)</string>
     <string name="ss_mystify_palette_rainbow">Rainbow</string>
-    <string name="ss_dream_unavailable">Could not open screen saver settings</string>
+    <string name="ss_dream_unavailable">Could not open screen saver settings :(</string>
     <string name="ss_mystify_fps">Frame rate: %1$d fps</string>
-    <!-- Flying Though Space and 3D Maze -->
+
+    <!-- 3D flower box -->
     <string name="ss_flowerbox_name">3D Flower Box</string>
     <string name="ss_flowerbox_summary">Checkered cube that morphs into a spiky flower</string>
     <string name="ss_flowerbox_desc">Recreates the classic 3D Flower Box screensaver: a tumbling checkered cube that morphs into a cube and blooms into petals, with cycling colours.</string>

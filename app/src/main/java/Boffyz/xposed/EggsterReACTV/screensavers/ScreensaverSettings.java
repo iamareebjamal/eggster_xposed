@@ -121,30 +121,30 @@ final class ScreensaverSettings {
     static final int MYSTIFY_TRAIL_MAX = 30;
     static final int MYSTIFY_TRAIL_DEFAULT = 14;
     static final int MYSTIFY_FPS_MIN = 10;
-    static final int MYSTIFY_FPS_MAX = 60;
-    static final int MYSTIFY_FPS_DEFAULT = 30;
+    static final int MYSTIFY_FPS_MAX = 120;
+    static final int MYSTIFY_FPS_DEFAULT = 60;
     static final int MYSTIFY_PALETTE_MIN = 0;
     static final int MYSTIFY_PALETTE_MAX = 3;
     static final int MYSTIFY_PALETTE_DEFAULT = 0;
 
     // ---- Flower Box
     static final int FLOWER_SPEED_MIN = 1;
-    static final int FLOWER_SPEED_MAX = 15;
-    static final int FLOWER_SPEED_DEFAULT = 4;
+    static final int FLOWER_SPEED_MAX = 10;
+    static final int FLOWER_SPEED_DEFAULT = 3;
     static final int FLOWER_FPS_MIN = 10;
-    static final int FLOWER_FPS_MAX = 60;
-    static final int FLOWER_FPS_DEFAULT = 24;
+    static final int FLOWER_FPS_MAX = 120;
+    static final int FLOWER_FPS_DEFAULT = 60;
     static final int FLOWER_BLOOM_MIN = 0;
-    static final int FLOWER_BLOOM_MAX = 150;
+    static final int FLOWER_BLOOM_MAX = 200;
     static final int FLOWER_BLOOM_DEFAULT = 70;
     static final int FLOWER_COLOR_MIN = 0;
-    static final int FLOWER_COLOR_MAX = 10;
+    static final int FLOWER_COLOR_MAX = 20;
     static final int FLOWER_COLOR_DEFAULT = 5;
     static final int FLOWER_MORPH_MIN = 0;
-    static final int FLOWER_MORPH_MAX = 10;
+    static final int FLOWER_MORPH_MAX = 20;
     static final int FLOWER_MORPH_DEFAULT = 5;
-    static final int FLOWER_SIZE_MIN = 50;
-    static final int FLOWER_SIZE_MAX = 150;
-    static final int FLOWER_SIZE_DEFAULT = 100;
+    static final int FLOWER_SIZE_MIN = 30;
+    static final int FLOWER_SIZE_MAX = 100;
+    static final int FLOWER_SIZE_DEFAULT = 70;
 
 }

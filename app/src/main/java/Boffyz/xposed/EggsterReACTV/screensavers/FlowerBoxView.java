@@ -148,7 +148,21 @@ public class FlowerBoxView extends View {
                     float nx = x / len, ny = y / len, nz = z / len;
                     float edgeFactor = Math.max(Math.abs(u), Math.abs(v));
                     float petal = 1f - edgeFactor;
-                    float r = len + bloom * (0.95f * petal - 0.55f * edgeFactor);
+                    float morphDisp;
+                    if (morphSpeed <= 0) {
+                        morphDisp = 0.95f * petal - 0.55f * edgeFactor;
+                    } else {
+                        float shapeRate = morphSpeed * 0.08f;
+                        float shapeT = time * shapeRate;
+                        int idx = (int) shapeT & 3;
+                        float frac = shapeT - (int) shapeT;
+                        int nextIdx = (idx + 1) & 3;
+                        float blend = 0.5f - 0.5f * (float) Math.cos(frac * Math.PI);
+                        float cur = shapeDisp(idx, u, v, edgeFactor, petal);
+                        float nxt = shapeDisp(nextIdx, u, v, edgeFactor, petal);
+                        morphDisp = cur * (1f - blend) + nxt * blend;
+                    }
+                    float r = len + bloom * morphDisp;
                     if (r < 0.25f) r = 0.25f;
                     float px = nx * r, py = ny * r, pz = nz * r;
 
@@ -221,4 +235,15 @@ public class FlowerBoxView extends View {
         }
         postInvalidateDelayed(frameMs);
     }
+
+    private static float shapeDisp(int idx, float u, float v, float edge, float petal) {
+        switch (idx) {
+            case 0: return 0.95f * petal - 0.55f * edge;                    // star / dome
+            case 1: return 0.65f;                                           // puffy / sphere-like
+            case 2: return 0f;                                              // cube (flat)
+            case 3: return (float)(Math.cos(2 * Math.PI * u) * Math.cos(2 * Math.PI * v)) * 0.75f;  // 4-lobe flower
+            default: return 0f;
+        }
+    }
+
 }

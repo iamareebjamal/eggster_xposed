@@ -54,7 +54,7 @@ public final class ThemeManager {
                 "Material You",
                 "Candy Cane",
                 "iOS 6 Skeuomorphic",
-                "iOS 7 Flat",
+                "iOS 7 White",
                 "iOS 7 Dark"
         };
     }

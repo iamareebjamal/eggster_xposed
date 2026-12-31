@@ -11,12 +11,18 @@ import android.util.AttributeSet;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
-import java.util.Arrays;
 
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
-/** OpenGL ES 2.0 "Colored Gears" screensaver view. */
+/**
+ * "Colored Gears" screensaver — Java / OpenGL ES 2.0 port of the Mesa "gears" / "es2gears" demo.
+ *
+ * Original "gears": Copyright (C) 1999-2001 Brian Paul All Rights Reserved.
+ * GLES2 port: Kristian Høgsberg (May 2010).
+ * GLES2 improvements: Alexandros Frantzis (Jul 2010).
+ * MIT License — see the Licences page in the app.
+ */
 public class GearsGLView extends GLSurfaceView {
     private final GearsRenderer renderer;
 
@@ -33,30 +39,41 @@ public class GearsGLView extends GLSurfaceView {
     public void reload() { renderer.reload(); }
 
     public static class GearsRenderer implements GLSurfaceView.Renderer {
-        private final Context ctx;
-        private int program;
-        private int aPos, aNor, uMVP, uMV, uColor, uLight;
+        // From es2gears.c
+        private static final int STRIPS_PER_TOOTH = 7;
+        private static final int VERTICES_PER_TOOTH = 34;
+        private static final int GEAR_VERTEX_STRIDE = 6;
 
-        private final float[] proj = new float[16];
-        private final float[] view = new float[16];
-        private final float[] model = new float[16];
-        private final float[] mv = new float[16];
-        private final float[] mvp = new float[16];
-        private final float[] hsv = new float[3];
+        private static final float[] LIGHT_POS = { 5f, 5f, 10f, 1f };
+        private static final float[] RED   = { 0.8f, 0.1f, 0.0f, 1f };
+        private static final float[] GREEN = { 0.0f, 0.8f, 0.2f, 1f };
+        private static final float[] BLUE  = { 0.2f, 0.2f, 1.0f, 1f };
 
         private static class Gear {
-            FloatBuffer buf;
-            int count;
-            float x, y;
-            float ratio;
-            float phase;
-            float r, g, b;
-            float baseHue;
+            int vbo;
+            int nvertices;
+            int[] stripFirst;
+            int[] stripCount;
+            int nstrips;
         }
 
-        private Gear[] gears;
-        private float angle = 0f;
-        private float orbit = 0f;
+        private static class Point { float x, y; }
+
+        private final Context ctx;
+        private int program;
+        private int aPos, aNor, uMVP, uNormalMatrix, uLightPos, uColor;
+
+        private final float[] proj = new float[16];
+        private final float[] transform = new float[16];
+        private final float[] modelView = new float[16];
+        private final float[] normalTmp = new float[16];
+        private final float[] normalMat = new float[16];
+        private final float[] mvProj = new float[16];
+        private final float[] hsv = new float[3];
+        private final float[] gearCol = new float[4];
+
+        private Gear gear1, gear2, gear3;
+        private float angle = 0f; // degrees; es2gears advances 70 deg/s
         private float timeSec = 0f;
         private long lastFrameMs = 0;
         private long lastDrawMs = 0;
@@ -85,7 +102,7 @@ public class GearsGLView extends GLSurfaceView {
             buildGears();
             GLES20.glClearColor(0f, 0f, 0f, 1f);
             GLES20.glEnable(GLES20.GL_DEPTH_TEST);
-            GLES20.glDisable(GLES20.GL_CULL_FACE);
+            GLES20.glEnable(GLES20.GL_CULL_FACE);
             lastFrameMs = 0;
             lastDrawMs = 0;
         }
@@ -95,7 +112,8 @@ public class GearsGLView extends GLSurfaceView {
             surfaceW = Math.max(1, width);
             surfaceH = Math.max(1, height);
             GLES20.glViewport(0, 0, surfaceW, surfaceH);
-            Matrix.perspectiveM(proj, 0, 45f, (float) surfaceW / surfaceH, 0.1f, 200f);
+            // es2gears: perspective(ProjectionMatrix, 60.0, width / height, 1.0, 1024.0)
+            Matrix.perspectiveM(proj, 0, 60f, (float) surfaceW / (float) surfaceH, 1f, 1024f);
         }
 
         private static int compile(int type, String src) {
@@ -106,189 +124,195 @@ public class GearsGLView extends GLSurfaceView {
         }
 
         private void buildProgram() {
-            String vs = "attribute vec3 aPos;\n" +
-                    "attribute vec3 aNor;\n" +
+            // Port of the es2gears shaders (position + normal, directional light, diffuse * MaterialColor)
+            String vs =
                     "uniform mat4 uMVP;\n" +
-                    "uniform mat4 uMV;\n" +
-                    "varying vec3 vNor;\n" +
+                    "uniform mat4 uNormalMatrix;\n" +
+                    "uniform vec4 uLightPos;\n" +
+                    "uniform vec4 uColor;\n" +
+                    "attribute vec3 aPos;\n" +
+                    "attribute vec3 aNor;\n" +
+                    "varying vec4 vColor;\n" +
                     "void main() {\n" +
-                    "  gl_Position = uMVP * vec4(aPos, 1.0);\n" +
-                    "  vNor = mat3(uMV) * aNor;\n" +
-                    "}";
-            String fs = "precision mediump float;\n" +
-                    "varying vec3 vNor;\n" +
-                    "uniform vec3 uColor;\n" +
-                    "uniform vec3 uLight;\n" +
+                    "    vec3 N = normalize((uNormalMatrix * vec4(aNor, 0.0)).xyz);\n" +
+                    "    vec3 L = normalize(uLightPos.xyz);\n" +
+                    "    float diffuse = max(dot(N, L), 0.0);\n" +
+                    "    vColor = diffuse * uColor;\n" +
+                    "    gl_Position = uMVP * vec4(aPos, 1.0);\n" +
+                    "}\n";
+            String fs =
+                    "precision mediump float;\n" +
+                    "varying vec4 vColor;\n" +
                     "void main() {\n" +
-                    "  float d = max(dot(normalize(vNor), uLight), 0.0);\n" +
-                    "  vec3 c = uColor * (0.35 + 0.75 * d);\n" +
-                    "  gl_FragColor = vec4(c, 1.0);\n" +
-                    "}";
+                    "    gl_FragColor = vColor;\n" +
+                    "}\n";
             int vsh = compile(GLES20.GL_VERTEX_SHADER, vs);
             int fsh = compile(GLES20.GL_FRAGMENT_SHADER, fs);
             program = GLES20.glCreateProgram();
             GLES20.glAttachShader(program, vsh);
             GLES20.glAttachShader(program, fsh);
+            GLES20.glBindAttribLocation(program, 0, "aPos");
+            GLES20.glBindAttribLocation(program, 1, "aNor");
             GLES20.glLinkProgram(program);
             aPos = GLES20.glGetAttribLocation(program, "aPos");
             aNor = GLES20.glGetAttribLocation(program, "aNor");
             uMVP = GLES20.glGetUniformLocation(program, "uMVP");
-            uMV = GLES20.glGetUniformLocation(program, "uMV");
+            uNormalMatrix = GLES20.glGetUniformLocation(program, "uNormalMatrix");
+            uLightPos = GLES20.glGetUniformLocation(program, "uLightPos");
             uColor = GLES20.glGetUniformLocation(program, "uColor");
-            uLight = GLES20.glGetUniformLocation(program, "uLight");
         }
 
         private void buildGears() {
-            gears = new Gear[3];
-            // center gear: 10 teeth
-            gears[0] = makeGear(10, 0f, 0f, 1f, 0f,
-                    new float[]{0.88f, 0.31f, 0.29f}, 5f);
-            // left gear: 8 teeth, 150° from center
-            float phi1 = (float) Math.toRadians(150);
-            float d1 = 4.5f;
-            gears[1] = makeGear(8,
-                    (float) Math.cos(phi1) * d1, (float) Math.sin(phi1) * d1,
-                    -10f / 8f,
-                    phi1 + (float) Math.PI - (float) Math.PI / 8f,
-                    new float[]{0.25f, 0.64f, 0.30f}, 125f);
-            // right gear: 12 teeth, -30° from center
-            float phi2 = (float) Math.toRadians(-30);
-            float d2 = 5.5f;
-            gears[2] = makeGear(12,
-                    (float) Math.cos(phi2) * d2, (float) Math.sin(phi2) * d2,
-                    -10f / 12f,
-                    phi2 + (float) Math.PI - (float) Math.PI / 12f,
-                    new float[]{0.25f, 0.48f, 0.83f}, 220f);
+            // es2gears.c:
+            // gear1 = create_gear(1.0, 4.0, 1.0, 20, 0.7);
+            // gear2 = create_gear(0.5, 2.0, 2.0, 10, 0.7);
+            // gear3 = create_gear(1.3, 2.0, 0.5, 10, 0.7);
+            gear1 = createGear(1.0f, 4.0f, 1.0f, 20, 0.7f);
+            gear2 = createGear(0.5f, 2.0f, 2.0f, 10, 0.7f);
+            gear3 = createGear(1.3f, 2.0f, 0.5f, 10, 0.7f);
         }
 
-        private Gear makeGear(int teeth, float x, float y, float ratio, float phase,
-                              float[] rgb, float baseHue) {
-            float module = 0.5f;
-            float tipR = module * (teeth + 2) / 2f;
-            float rootR = module * (teeth - 2.5f) / 2f;
-            FloatBuffer buf = buildGearMesh(teeth, tipR, rootR, 0.9f);
-            Gear g = new Gear();
-            g.buf = buf;
-            g.count = buf.limit() / 6;
-            g.x = x; g.y = y;
-            g.ratio = ratio;
-            g.phase = phase;
-            g.r = rgb[0]; g.g = rgb[1]; g.b = rgb[2];
-            g.baseHue = baseHue;
-            return g;
-        }
+        /** Port of create_gear() from es2gears.c. */
+        private Gear createGear(float innerRadius, float outerRadius, float width,
+                                int teeth, float toothDepth) {
+            float r0 = innerRadius;
+            float r1 = outerRadius - toothDepth / 2f;
+            float r2 = outerRadius + toothDepth / 2f;
+            float da = (float) (2.0 * Math.PI / teeth / 4.0);
 
-        static class FloatBuilder {
-            float[] data = new float[2048];
-            int size = 0;
-            void add(float x, float y, float z, float nx, float ny, float nz) {
-                if (size + 6 > data.length) data = Arrays.copyOf(data, data.length * 2);
-                data[size++] = x; data[size++] = y; data[size++] = z;
-                data[size++] = nx; data[size++] = ny; data[size++] = nz;
-            }
-            FloatBuffer toBuffer() {
-                FloatBuffer b = ByteBuffer.allocateDirect(size * 4)
-                        .order(ByteOrder.nativeOrder()).asFloatBuffer();
-                b.put(data, 0, size);
-                b.position(0);
-                return b;
-            }
-            int vertexCount() { return size / 6; }
-        }
+            int maxVerts = VERTICES_PER_TOOTH * teeth;
+            float[] verts = new float[maxVerts * GEAR_VERTEX_STRIDE];
+            int vi = 0;
 
-        private static FloatBuffer buildGearMesh(int teeth, float tipR, float rootR, float thickness) {
-            int n = teeth * 4;
-            float[] px = new float[n];
-            float[] py = new float[n];
-            float step = (float) (Math.PI * 2.0 / teeth);
-            for (int k = 0; k < teeth; k++) {
-                float base = k * step;
-                float[] angs = {
-                        base - 0.30f * step,
-                        base - 0.18f * step,
-                        base + 0.18f * step,
-                        base + 0.30f * step
-                };
-                float[] rs = { rootR, tipR, tipR, rootR };
-                for (int j = 0; j < 4; j++) {
-                    int idx = k * 4 + j;
-                    px[idx] = (float) (Math.cos(angs[j]) * rs[j]);
-                    py[idx] = (float) (Math.sin(angs[j]) * rs[j]);
+            int maxStrips = STRIPS_PER_TOOTH * teeth;
+            int[] stripFirst = new int[maxStrips];
+            int[] stripCount = new int[maxStrips];
+            int curStrip = 0;
+
+            Point[] p = new Point[7];
+            for (int k = 0; k < 7; k++) p[k] = new Point();
+
+            for (int i = 0; i < teeth; i++) {
+                double[] s = new double[5];
+                double[] c = new double[5];
+                for (int k = 0; k < 5; k++) {
+                    double a = i * 2.0 * Math.PI / teeth + da * k;
+                    s[k] = Math.sin(a);
+                    c[k] = Math.cos(a);
+                }
+
+                // struct point p[7] = {
+                //   GEAR_POINT(r2, 1), GEAR_POINT(r2, 2), GEAR_POINT(r1, 0), GEAR_POINT(r1, 3),
+                //   GEAR_POINT(r0, 0), GEAR_POINT(r1, 4), GEAR_POINT(r0, 4) };
+                p[0].x = r2 * (float) c[1]; p[0].y = r2 * (float) s[1];
+                p[1].x = r2 * (float) c[2]; p[1].y = r2 * (float) s[2];
+                p[2].x = r1 * (float) c[0]; p[2].y = r1 * (float) s[0];
+                p[3].x = r1 * (float) c[3]; p[3].y = r1 * (float) s[3];
+                p[4].x = r0 * (float) c[0]; p[4].y = r0 * (float) s[0];
+                p[5].x = r1 * (float) c[4]; p[5].y = r1 * (float) s[4];
+                p[6].x = r0 * (float) c[4]; p[6].y = r0 * (float) s[4];
+
+                float hw = width * 0.5f;
+
+                // Front face
+                stripFirst[curStrip] = vi;
+                for (int k = 0; k <= 6; k++) {
+                    putVertex(verts, vi++, p[k].x, p[k].y, +hw, 0f, 0f, 1f);
+                }
+                stripCount[curStrip] = vi - stripFirst[curStrip]; curStrip++;
+
+                // Inner face: QUAD_WITH_NORMAL(4, 6)
+                stripFirst[curStrip] = vi;
+                quadWithNormal(verts, vi, p, 4, 6, hw);
+                vi += 4;
+                stripCount[curStrip] = vi - stripFirst[curStrip]; curStrip++;
+
+                // Back face
+                stripFirst[curStrip] = vi;
+                for (int k = 6; k >= 0; k--) {
+                    putVertex(verts, vi++, p[k].x, p[k].y, -hw, 0f, 0f, -1f);
+                }
+                stripCount[curStrip] = vi - stripFirst[curStrip]; curStrip++;
+
+                // Outer tooth faces: QUAD_WITH_NORMAL(0,2), (1,0), (3,1), (5,3)
+                int[][] quads = { {0, 2}, {1, 0}, {3, 1}, {5, 3} };
+                for (int[] q : quads) {
+                    stripFirst[curStrip] = vi;
+                    quadWithNormal(verts, vi, p, q[0], q[1], hw);
+                    vi += 4;
+                    stripCount[curStrip] = vi - stripFirst[curStrip]; curStrip++;
                 }
             }
 
-            FloatBuilder fb = new FloatBuilder();
-            float hz = thickness / 2f;
+            Gear gear = new Gear();
+            gear.nvertices = vi;
+            gear.nstrips = curStrip;
+            gear.stripFirst = stripFirst;
+            gear.stripCount = stripCount;
 
-            // top cap (+Z)
-            for (int i = 0; i < n; i++) {
-                int j = (i + 1) % n;
-                fb.add(0f, 0f, hz, 0f, 0f, 1f);
-                fb.add(px[i], py[i], hz, 0f, 0f, 1f);
-                fb.add(px[j], py[j], hz, 0f, 0f, 1f);
-            }
-            // bottom cap (-Z)
-            for (int i = 0; i < n; i++) {
-                int j = (i + 1) % n;
-                fb.add(0f, 0f, -hz, 0f, 0f, -1f);
-                fb.add(px[j], py[j], -hz, 0f, 0f, -1f);
-                fb.add(px[i], py[i], -hz, 0f, 0f, -1f);
-            }
-            // side walls
-            for (int i = 0; i < n; i++) {
-                int j = (i + 1) % n;
-                float dx = px[j] - px[i];
-                float dy = py[j] - py[i];
-                float len = (float) Math.hypot(dx, dy);
-                if (len < 1e-5f) len = 1e-5f;
-                float nx = dy / len;
-                float ny = -dx / len;
-                fb.add(px[i], py[i], hz, nx, ny, 0f);
-                fb.add(px[j], py[j], hz, nx, ny, 0f);
-                fb.add(px[j], py[j], -hz, nx, ny, 0f);
+            int[] bufs = new int[1];
+            GLES20.glGenBuffers(1, bufs, 0);
+            gear.vbo = bufs[0];
+            GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, gear.vbo);
+            FloatBuffer fb = ByteBuffer.allocateDirect(vi * GEAR_VERTEX_STRIDE * 4)
+                    .order(ByteOrder.nativeOrder())
+                    .asFloatBuffer();
+            fb.put(verts, 0, vi * GEAR_VERTEX_STRIDE);
+            fb.position(0);
+            GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER,
+                    vi * GEAR_VERTEX_STRIDE * 4, fb, GLES20.GL_STATIC_DRAW);
+            return gear;
+        }
 
-                fb.add(px[i], py[i], hz, nx, ny, 0f);
-                fb.add(px[j], py[j], -hz, nx, ny, 0f);
-                fb.add(px[i], py[i], -hz, nx, ny, 0f);
-            }
+        private static void putVertex(float[] verts, int vi,
+                                      float x, float y, float z,
+                                      float nx, float ny, float nz) {
+            int o = vi * GEAR_VERTEX_STRIDE;
+            verts[o] = x; verts[o + 1] = y; verts[o + 2] = z;
+            verts[o + 3] = nx; verts[o + 4] = ny; verts[o + 5] = nz;
+        }
 
-            // hub cylinder
-            int segs = 14;
-            float hubR = rootR * 0.42f;
-            float hubHalf = thickness * 0.85f;
-            float[] hx = new float[segs];
-            float[] hy = new float[segs];
-            for (int i = 0; i < segs; i++) {
-                float a = (float) (Math.PI * 2.0 * i / segs);
-                hx[i] = (float) (Math.cos(a) * hubR);
-                hy[i] = (float) (Math.sin(a) * hubR);
-            }
-            for (int i = 0; i < segs; i++) {
-                int j = (i + 1) % segs;
-                fb.add(0f, 0f, hubHalf, 0f, 0f, 1f);
-                fb.add(hx[i], hy[i], hubHalf, 0f, 0f, 1f);
-                fb.add(hx[j], hy[j], hubHalf, 0f, 0f, 1f);
+        private static void quadWithNormal(float[] verts, int vi,
+                                           Point[] p, int p1, int p2, float hw) {
+            float nx = p[p1].y - p[p2].y;
+            float ny = -(p[p1].x - p[p2].x);
+            putVertex(verts, vi, p[p1].x, p[p1].y, -hw, nx, ny, 0f);
+            putVertex(verts, vi + 1, p[p1].x, p[p1].y, +hw, nx, ny, 0f);
+            putVertex(verts, vi + 2, p[p2].x, p[p2].y, -hw, nx, ny, 0f);
+            putVertex(verts, vi + 3, p[p2].x, p[p2].y, +hw, nx, ny, 0f);
+        }
 
-                fb.add(0f, 0f, -hubHalf, 0f, 0f, -1f);
-                fb.add(hx[j], hy[j], -hubHalf, 0f, 0f, -1f);
-                fb.add(hx[i], hy[i], -hubHalf, 0f, 0f, -1f);
+        /** Port of draw_gear() from es2gears.c. */
+        private void drawGear(Gear gear, float[] baseTransform, float x, float y,
+                              float angleDeg, float[] color) {
+            System.arraycopy(baseTransform, 0, modelView, 0, 16);
+            Matrix.translateM(modelView, 0, x, y, 0f);
+            Matrix.rotateM(modelView, 0, angleDeg, 0f, 0f, 1f);
 
-                float dx = hx[j] - hx[i];
-                float dy = hy[j] - hy[i];
-                float len = (float) Math.hypot(dx, dy);
-                if (len < 1e-5f) len = 1e-5f;
-                float nx = dy / len;
-                float ny = -dx / len;
-                fb.add(hx[i], hy[i], hubHalf, nx, ny, 0f);
-                fb.add(hx[j], hy[j], hubHalf, nx, ny, 0f);
-                fb.add(hx[j], hy[j], -hubHalf, nx, ny, 0f);
+            Matrix.multiplyMM(mvProj, 0, proj, 0, modelView, 0);
 
-                fb.add(hx[i], hy[i], hubHalf, nx, ny, 0f);
-                fb.add(hx[j], hy[j], -hubHalf, nx, ny, 0f);
-                fb.add(hx[i], hy[i], -hubHalf, nx, ny, 0f);
+            Matrix.invertM(normalTmp, 0, modelView, 0);
+            Matrix.transposeM(normalMat, 0, normalTmp, 0);
+
+            GLES20.glUniformMatrix4fv(uMVP, 1, false, mvProj, 0);
+            GLES20.glUniformMatrix4fv(uNormalMatrix, 1, false, normalMat, 0);
+            GLES20.glUniform4f(uColor, color[0], color[1], color[2], color[3]);
+
+            GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, gear.vbo);
+            GLES20.glEnableVertexAttribArray(aPos);
+            GLES20.glVertexAttribPointer(aPos, 3, GLES20.GL_FLOAT, false,
+                    GEAR_VERTEX_STRIDE * 4, 0);
+            GLES20.glEnableVertexAttribArray(aNor);
+            GLES20.glVertexAttribPointer(aNor, 3, GLES20.GL_FLOAT, false,
+                    GEAR_VERTEX_STRIDE * 4, 3 * 4);
+
+            for (int n = 0; n < gear.nstrips; n++) {
+                GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,
+                        gear.stripFirst[n], gear.stripCount[n]);
             }
 
-            return fb.toBuffer();
+            GLES20.glDisableVertexAttribArray(aNor);
+            GLES20.glDisableVertexAttribArray(aPos);
         }
 
         @Override
@@ -298,62 +322,53 @@ public class GearsGLView extends GLSurfaceView {
                 return;
             }
             lastDrawMs = now;
+
             if (lastFrameMs == 0) lastFrameMs = now;
             float dt = (now - lastFrameMs) / 1000f;
             lastFrameMs = now;
             if (dt > 0.1f) dt = 0.1f;
             if (dt <= 0f) dt = 0.016f;
-            timeSec += dt;
 
-            float angleRate = 0.4f + speed * 0.25f;
-            angle += angleRate * dt;
-            orbit += (0.15f + speed * 0.06f) * dt;
+            // es2gears: angle += 70.0 * dt  (degrees per second)
+            // speed slider default 5 -> 70 deg/s
+            angle += (14f * speed) * dt;
+            if (angle > 3600f) angle -= 3600f;
+            timeSec += dt;
 
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
             GLES20.glUseProgram(program);
 
+            Matrix.setIdentityM(transform, 0);
             float sizeScale = size / 100f;
-            float dist = 15.5f / Math.max(0.3f, sizeScale);
-            float ex = (float) Math.sin(orbit) * dist;
-            float ez = (float) Math.cos(orbit) * dist;
-            float ey = 2.2f * dist / 15.5f;
-            Matrix.setLookAtM(view, 0, ex, ey, ez, 0f, 0f, 0f, 0f, 1f, 0f);
+            Matrix.translateM(transform, 0, 0f, 0f, -20f / Math.max(0.3f, sizeScale));
+            // es2gears view_rot = { 20.0, 30.0, 0.0 }
+            Matrix.rotateM(transform, 0, 20f, 1f, 0f, 0f);
+            Matrix.rotateM(transform, 0, 30f, 0f, 1f, 0f);
+            Matrix.rotateM(transform, 0, 0f, 0f, 0f, 1f);
 
-            GLES20.glUniform3f(uLight, 0.35f, 0.55f, 0.76f);
+            GLES20.glUniform4f(uLightPos,
+                    LIGHT_POS[0], LIGHT_POS[1], LIGHT_POS[2], LIGHT_POS[3]);
 
-            for (Gear gear : gears) {
-                float rot = angle * gear.ratio + gear.phase;
-                Matrix.setIdentityM(model, 0);
-                Matrix.translateM(model, 0, gear.x, gear.y, 0f);
-                Matrix.rotateM(model, 0, (float) Math.toDegrees(rot), 0f, 0f, 1f);
-                Matrix.multiplyMM(mv, 0, view, 0, model, 0);
-                Matrix.multiplyMM(mvp, 0, proj, 0, mv, 0);
+            // es2gears.c:
+            // draw_gear(gear1, transform, -3.0, -2.0, angle, red);
+            // draw_gear(gear2, transform,  3.1, -2.0, -2 * angle - 9.0,  green);
+            // draw_gear(gear3, transform, -3.1,  4.2, -2 * angle - 25.0, blue);
+            drawGear(gear1, transform, -3.0f, -2.0f, angle, gearColor(RED, 0f));
+            drawGear(gear2, transform, 3.1f, -2.0f, -2f * angle - 9f, gearColor(GREEN, 120f));
+            drawGear(gear3, transform, -3.1f, 4.2f, -2f * angle - 25f, gearColor(BLUE, 220f));
+        }
 
-                GLES20.glUniformMatrix4fv(uMVP, 1, false, mvp, 0);
-                GLES20.glUniformMatrix4fv(uMV, 1, false, mv, 0);
-
-                float r = gear.r, g = gear.g, b = gear.b;
-                if (colorSpeed > 0) {
-                    hsv[0] = (gear.baseHue + timeSec * colorSpeed * 40f) % 360f;
-                    hsv[1] = 0.72f;
-                    hsv[2] = 0.92f;
-                    int c = Color.HSVToColor(hsv);
-                    r = Color.red(c) / 255f;
-                    g = Color.green(c) / 255f;
-                    b = Color.blue(c) / 255f;
-                }
-                GLES20.glUniform3f(uColor, r, g, b);
-
-                gear.buf.position(0);
-                GLES20.glEnableVertexAttribArray(aPos);
-                GLES20.glVertexAttribPointer(aPos, 3, GLES20.GL_FLOAT, false, 24, gear.buf);
-
-                gear.buf.position(3);
-                GLES20.glEnableVertexAttribArray(aNor);
-                GLES20.glVertexAttribPointer(aNor, 3, GLES20.GL_FLOAT, false, 24, gear.buf);
-
-                GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, gear.count);
-            }
+        private float[] gearColor(float[] base, float baseHue) {
+            if (colorSpeed <= 0) return base;
+            hsv[0] = (baseHue + timeSec * colorSpeed * 36f) % 360f;
+            hsv[1] = 0.85f;
+            hsv[2] = 0.9f;
+            int c = Color.HSVToColor(hsv);
+            gearCol[0] = Color.red(c) / 255f;
+            gearCol[1] = Color.green(c) / 255f;
+            gearCol[2] = Color.blue(c) / 255f;
+            gearCol[3] = 1f;
+            return gearCol;
         }
     }
 }

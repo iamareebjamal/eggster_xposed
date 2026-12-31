@@ -75,6 +75,12 @@ public class ScreensaversActivity extends AppCompatActivity {
                 startActivity(new Intent(ScreensaversActivity.this, FlowerBoxSettingsActivity.class));
             }
         });
+
+        findViewById(R.id.hub_gears).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(ScreensaversActivity.this, GearsSettingsActivity.class));
+            }
+        });
         findViewById(R.id.hub_maze).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

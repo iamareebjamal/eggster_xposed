@@ -185,6 +185,48 @@
                         android:textSize="13sp"/>
             </LinearLayout>
         </RelativeLayout>
+        <RelativeLayout
+                android:id="@+id/hub_gears"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:padding="14dp">
+
+            <ImageView
+                    android:id="@+id/hub_gears_image"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@string/ss_gears_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_gears"/>
+
+            <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/hub_gears_image"
+                    android:layout_toRightOf="@+id/hub_gears_image"
+                    android:orientation="vertical"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_gears_name"
+                        android:textSize="17sp"
+                        android:textStyle="bold"/>
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ss_gears_summary"
+                        android:textSize="13sp"/>
+            </LinearLayout>
+        </RelativeLayout>
+
 
 
     </LinearLayout>

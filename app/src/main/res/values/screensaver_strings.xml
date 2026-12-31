@@ -99,4 +99,11 @@
     <string name="ss_flowerbox_color">Colour speed: %1$d</string>
     <string name="ss_flowerbox_morph">Morph speed: %1$d</string>
     <string name="ss_flowerbox_size">Size: %1$d%%</string>
+    <string name="ss_gears_name">Colored Gears</string>
+    <string name="ss_gears_summary">Interlocking 3D gears in classic colours (OpenGL)</string>
+    <string name="ss_gears_desc">An OpenGL ES recreation of the classic "Gears" demo: three interlocking 3D gears in red, green and blue, slowly orbiting.</string>
+    <string name="ss_gears_speed">Rotation speed: %1$d</string>
+    <string name="ss_gears_fps">Frame rate: %1$d fps</string>
+    <string name="ss_gears_size">Size: %1$d%%</string>
+    <string name="ss_gears_color">Colour cycle: %1$d</string>
 </resources>

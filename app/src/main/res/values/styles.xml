@@ -217,10 +217,4 @@
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="android:textSize">14sp</item>
     </style>
-    <style name="Theme_Eggster_Honeycomb" parent="Theme.Honeycomb">
-        <item name="android:windowBackground">@color/honeycomb_background_dark</item>
-        <item name="android:textColorPrimary">@color/honeycomb_text_primary</item>
-        <item name="android:textColorSecondary">@color/honeycomb_text_secondary</item>
-        <item name="android:colorPressedHighlight">@color/honeycomb_pressed</item>
-    </style>
 </resources>

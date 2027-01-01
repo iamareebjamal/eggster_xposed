@@ -6,8 +6,4 @@
     <color name="blue_grey">#263238</color>
     <color name="transparent">#00000000</color>
     <color name="holo_light">#fff3f3f3</color>
-    <color name="honeycomb_background_dark">#FF2A2A2A</color>
-    <color name="honeycomb_text_primary">#FFE6E6E6</color>
-    <color name="honeycomb_text_secondary">#FFB8B8B8</color>
-    <color name="honeycomb_pressed">#FF33B5E5</color>
 </resources>

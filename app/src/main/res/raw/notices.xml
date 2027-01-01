@@ -2,19 +2,13 @@
 
 <notices>
     <notice>
-        <name>Nine Old Androids</name>
-        <url>http://nineoldandroids.com/</url>
-        <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
-        <license>Apache Software License 2.0</license>
-    </notice>
-    <notice>
         <name>Android Open Source Project</name>
         <url>https://github.com/android/platform_frameworks_base/</url>
         <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
         <license>Apache Software License 2.0</license>
     </notice>
     <notice>
-        <name>Android Support Library</name>
+        <name>AndroidX / Material Components</name>
         <url>https://github.com/android/platform_frameworks_base/</url>
         <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
         <license>Apache Software License 2.0</license>
@@ -25,13 +19,55 @@
         <license>MIT License</license>
     </notice>
     <notice>
-        <name>Material Ripple Layout 1.0.2</name>
-        <url>https://github.com/balysv/material-ripple/</url>
-        <copyright>Copyright 2015 Balys Valentukevicius</copyright>
+        <name>Vector Old</name>
+        <url>https://github.com/seven332/VectorOld</url>
+    </notice>
+    <notice>
+        <name>Gingerbread theme assets (Android 2.3.7)</name>
+        <url>https://android.googlesource.com/platform/frameworks/base/</url>
+        <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
         <license>Apache Software License 2.0</license>
     </notice>
     <notice>
-        <name>Vector Old</name>
-        <url>https://github.com/seven332/VectorOld</url>
+        <name>iOS 6 / iOS 7 theme resources</name>
+        <url>https://github.com/Boffyz/EggsterReACTV</url>
+        <copyright>Eggster ReACTV project</copyright>
+        <license>Apache License, Version 2.0 (same as the project)</license>
+    </notice>
+    <notice>
+        <name>CyanogenMod frameworks/base (colour palette reference for the CyanogenMod theme)</name>
+        <url>https://github.com/CyanogenMod/android_frameworks_base</url>
+        <copyright>The CyanogenMod Project / The Android Open Source Project</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
+    <notice>
+        <name>Android Open Source Project — Holo theme (frameworks/base themes_holo.xml)</name>
+        <url>https://android.googlesource.com/platform/frameworks/base/+/a95c8ab/core/res/res/values/themes_holo.xml</url>
+        <copyright>The Android Open Source Project</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
+    <notice>
+        <name>Android Open Source Project — Holo framework drawables (android-4.4.4_r1)</name>
+        <url>https://github.com/aosp-mirror/platform_frameworks_base/tree/android-4.4.4_r1/core/res/res</url>
+        <copyright>The Android Open Source Project</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
+    <notice>
+        <name>Windows 98 3D Flower Box (original reimplementation for Eggster ReACTV)</name>
+        <url>https://github.com/Boffyz/EggsterReACTV</url>
+        <copyright>Eggster ReACTV project</copyright>
+        <license>Apache License, Version 2.0 (same as the project)</license>
+    </notice>
+    <notice>
+        <name>AndroidEasterEggs (dynamic colour fallback reference)</name>
+        <url>https://github.com/hushenghao/AndroidEasterEggs</url>
+        <copyright>hushenghao</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
+    <notice>
+        <name>Mesa "gears" / "es2gears" demo (Colored Gears screensaver)</name>
+        <url>https://gitlab.freedesktop.org/mesa/demos/-/blob/main/src/egl/opengles2/es2gears.c</url>
+        <copyright>Original "gears" demo Copyright (C) 1999-2001 Brian Paul. GLES2 port by Kristian Høgsberg (2010); GLES2 improvements by Alexandros Frantzis (2010). Java/Android port for Eggster ReACTV.</copyright>
+        <license>MIT License — Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</license>
     </notice>
 </notices>

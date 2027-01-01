@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="areeb.xposed.eggster">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <application
             android:allowBackup="true"
@@ -16,13 +16,17 @@
                 android:value="true"/>
         <meta-data
                 android:name="xposeddescription"
-                android:value="Replace Easter Eggs present in Settings Menu to any of the available ones."/>
+                android:value="Replace Easter Eggs present in Settings Menu to any of the available ones with earlier android easter eggs."/>
+        <meta-data
+                android:name="xposedscope"
+                android:resource="@array/xposed_scope"/>
         <meta-data
                 android:name="xposedminversion"
-                android:value="30"/>
+                android:value="93"/>
 
         <activity
                 android:name=".ui.MainActivity"
+                android:exported="true"
                 android:label="@string/app_name"
                 android:theme="@style/AppTheme.Launcher">
             <intent-filter>
@@ -34,6 +38,7 @@
 
         <activity
                 android:name=".eggs.gb.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -44,6 +49,7 @@
 
         <activity
                 android:name=".eggs.hc.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -52,8 +58,22 @@
             </intent-filter>
         </activity>
 
+        <!-- secret easter egg inside of EggsterReACTV-->
+        <activity
+                android:name=".eggs.custom.CustomLogoActivity"
+                android:exported="false"
+                android:label="Custom egg"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <activity
+                android:name=".eggs.custom.CustomNyan"
+                android:exported="false"
+                android:label="Custom egg"
+                android:theme="@style/Theme.Wallpaper"/>
+
         <activity
                 android:name=".eggs.ics.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -64,6 +84,7 @@
 
         <activity
                 android:name=".eggs.ics.Nyandroid"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -74,6 +95,7 @@
 
         <activity
                 android:name=".eggs.jb.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -84,6 +106,7 @@
 
         <activity
                 android:name=".eggs.jb.BeanBag"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -94,6 +117,7 @@
 
         <activity
                 android:name=".eggs.kk.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -104,6 +128,7 @@
 
         <activity
                 android:name=".eggs.kk.DessertCase"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -114,6 +139,7 @@
 
         <activity
                 android:name=".eggs.l.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -124,6 +150,7 @@
 
         <activity
                 android:name=".eggs.lp.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -134,6 +161,7 @@
 
         <activity
                 android:name=".eggs.lp.LLandActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -144,6 +172,7 @@
 
         <activity
                 android:name=".eggs.mm.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -154,6 +183,7 @@
 
         <activity
                 android:name=".eggs.mm.MLandActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -164,6 +194,7 @@
 
         <activity
                 android:name=".eggs.n.PlatLogoActivity"
+                android:exported="true"
                 android:label="PlatLogoActivity"
                 android:theme="@style/Theme.Wallpaper">
             <intent-filter>
@@ -173,9 +204,329 @@
         </activity>
 
         <provider
-                android:authorities="areeb.xposed.eggster"
+                android:authorities="Boffyz.xposed.EggsterReACTV"
                 android:name=".preferences.XPreferenceProvider"
                 android:exported="true"/>
+        <!-- Oreo octopus aquarium, ported from AOSP -->
+        <activity
+                android:name=".eggs.oreo.PlatLogoActivity"
+                android:exported="true"
+                android:label="Oreo"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <activity
+                android:name=".eggs.oreo.Ocquarium"
+                android:exported="false"
+                android:label="Oreo"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <!-- Pie: PAINT.APK, ported from AOSP -->
+        <activity
+                android:name=".eggs.pie.PlatLogoActivity"
+                android:exported="true"
+                android:label="Pie"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <activity
+                android:name=".eggs.pie.PaintActivity"
+                android:exported="false"
+                android:label="Pie"
+                android:configChanges="orientation|keyboardHidden|screenSize|uiMode"
+                android:theme="@style/PaintTheme"/>
+
+        <!-- Android 10: the 1 and 0 puzzle, unlocks the Icon Quiz (Quares), ported from AOSP -->
+        <activity
+                android:name=".eggs.ten.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 10"
+                android:theme="@style/TenTheme"/>
+
+        <activity
+                android:name=".eggs.ten.QuaresActivity"
+                android:exported="false"
+                android:label="Icon Quiz"
+                android:theme="@style/QuaresTheme"/>
+
+        <!-- LineageOS egg (shown in the Extras section), ported from LineageParts -->
+        <activity
+                android:name=".eggs.lineage.PlatLogoActivity"
+                android:exported="true"
+                android:label="LineageOS"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <!-- LineageOS squid (stage 2 of the LineageOS egg) -->
+        <activity
+                android:name=".eggs.lineage.squid.Ocquarium"
+                android:exported="false"
+                android:label="LineageOS"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <!-- Android 14 / 15: Landroid, the space game (Jetpack Compose), ported from AOSP -->
+        <activity
+                android:name=".eggs.fourteen.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 14"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <activity
+                android:name=".eggs.fifteen.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 15"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <!-- Android 16 / 17: hold-to-launch logo (16) and connect-the-dots puzzle (17) -> Landroid -->
+        <activity
+                android:name=".eggs.sixteen.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 16"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <activity
+                android:name=".eggs.seventeen.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 17"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <activity
+                android:name=".eggs.landroid.MainActivity"
+                android:exported="false"
+                android:label="@string/u_egg_name"
+                android:configChanges="orientation|screenLayout|screenSize|density"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <!-- Android 12 / 13: the clock + Dynamic Color bubbles, ported from AOSP -->
+        <activity
+                android:name=".eggs.twelve.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 12"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <activity
+                android:name=".eggs.thirteen.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 13"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <!-- Android 11: the dial that goes to 11 (unlocks Neko), ported from AOSP -->
+        <activity
+                android:name=".eggs.eleven.PlatLogoActivity"
+                android:exported="true"
+                android:label="Android 11"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <!-- Oreo 8.1: same octopus, cookie logo -->
+        <activity
+                android:name=".eggs.oreo81.PlatLogoActivity"
+                android:exported="true"
+                android:label="Oreo 8.1"
+                android:theme="@style/Theme.Wallpaper"/>
+
+        <!-- Neko (Nougat cat collector), ported from AOSP -->
+        <activity
+                android:name=".eggs.neko.PlatLogoActivity"
+                android:exported="true"
+                android:label="Neko"
+                android:excludeFromRecents="true"
+                android:theme="@android:style/Theme.NoDisplay"/>
+
+        <activity
+                android:name=".eggs.neko.NekoLand"
+                android:exported="true"
+                android:label="Neko"
+                android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+                android:name=".eggs.neko.NekoLockedActivity"
+                android:excludeFromRecents="true"
+                android:exported="false"
+                android:showWhenLocked="true"
+                android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
+
+        <service
+                android:name=".eggs.neko.NekoService"
+                android:enabled="true"
+                android:exported="true"
+                android:permission="android.permission.BIND_JOB_SERVICE"/>
+
+        <service
+                android:name=".eggs.neko.NekoTile"
+                android:enabled="true"
+                android:exported="true"
+                android:icon="@drawable/stat_icon"
+                android:label="@string/default_tile_name"
+                android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
+
+        <provider
+                android:name="androidx.core.content.FileProvider"
+                android:authorities="Boffyz.xposed.EggsterReACTV.fileprovider"
+                android:exported="false"
+                android:grantUriPermissions="true">
+            <meta-data
+                    android:name="android.support.FILE_PROVIDER_PATHS"
+                    android:resource="@xml/neko_filepaths"/>
+        </provider>
+
+        <!-- Screensavers (Extras section): settings page, full-screen preview, and the system screensaver -->
+        <activity
+                android:name=".screensavers.ScreensaversActivity"
+                android:exported="false"
+                android:label="@string/ss_title"
+                android:theme="@style/AppTheme.NoActionBar"/>
+
+        <activity
+                android:name=".screensavers.ScreensaverPicturesActivity"
+                android:exported="false"
+                android:label="@string/ss_pictures_title"
+                android:theme="@style/AppTheme.NoActionBar"/>
+
+        <activity
+                android:name=".screensavers.ScreensaverPreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <activity
+                android:name=".screensavers.FlyingSettingsActivity"
+                android:exported="true"
+                android:label="@string/ss_saver_name"
+                android:theme="@style/AppTheme.NoActionBar"/>
+
+        <activity
+                android:name=".screensavers.MazeSettingsActivity"
+                android:exported="true"
+                android:label="@string/ss_maze_name"
+                android:theme="@style/AppTheme.NoActionBar"/>
+
+        <activity
+                android:name=".screensavers.MazePreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+
+        <service
+                android:name=".screensavers.MazeDreamService"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="@string/ss_maze_dream_label"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data
+                    android:name="android.service.dream"
+                    android:resource="@xml/maze_dream"/>
+        </service>
+
+        <service
+                android:name=".screensavers.FlyingDreamService"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="@string/ss_dream_label"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data
+                    android:name="android.service.dream"
+                    android:resource="@xml/flying_dream"/>
+        </service>
+
+        <activity
+                android:name=".eggs.lineage.custom.CustomLineageActivity"
+                android:exported="false"
+                android:label="Custom Lineage"
+                android:theme="@style/Theme.Wallpaper" />
+        <activity
+                android:name=".eggs.lineage.custom.CustomBeanBag"
+                android:exported="false"
+                android:label="Custom BeanBag"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <activity
+                android:name=".screensavers.MystifySettingsActivity"
+                android:exported="false"
+                android:label="@string/ss_mystify_name"
+                android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+                android:name=".screensavers.MystifyPreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <service
+                android:name=".screensavers.MystifyDreamService"
+                android:exported="true"
+                android:icon="@drawable/ic_mystify"
+                android:label="@string/ss_mystify_name"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/mystify_dream"/>
+        </service>
+
+        <activity
+                android:name=".screensavers.FlowerBoxSettingsActivity"
+                android:exported="false"
+                android:label="@string/ss_flowerbox_name"
+                android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+                android:name=".screensavers.FlowerBoxPreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <service
+                android:name=".screensavers.FlowerBoxDreamService"
+                android:exported="true"
+                android:icon="@drawable/ic_flowerbox"
+                android:label="@string/ss_flowerbox_name"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/flowerbox_dream"/>
+        </service>
+
+        <activity
+                android:name=".screensavers.GearsSettingsActivity"
+                android:exported="false"
+                android:label="@string/ss_gears_name"
+                android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+                android:name=".screensavers.GearsPreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <service
+                android:name=".screensavers.GearsDreamService"
+                android:exported="true"
+                android:icon="@drawable/ic_gears"
+                android:label="@string/ss_gears_name"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/gears_dream"/>
+        </service>
     </application>
 
 </manifest>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original artwork: two Mystify-style polygons with fading line trails. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF000000" android:pathData="M18,0h72a18,18 0 0 1 18,18v72a18,18 0 0 1 -18,18h-72a18,18 0 0 1 -18,-18v-72a18,18 0 0 1 18,-18z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="1.00" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M20,48 L46,20 L86,42 L66,88 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.86" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M22.9326,50.5621 L45.2616,20.9795 L86.0296,38.2655 L71.265,84.6262 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.73" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M26.2264,52.9394 L44.8392,22.2209 L85.8442,34.8703 L76.1765,81.0187 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.59" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M29.8501,55.0965 L44.7531,23.6811 L85.4885,31.8289 L80.7184,77.2243 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.45" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M33.769,57.0025 L45.0184,25.3154 L85.0077,29.15 L84.8804,73.2904 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.32" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M37.9455,58.6311 L45.6444,27.0783 L84.4469,26.8373 L88.6578,69.2647 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#00FFFF" android:strokeAlpha="0.18" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M42.34,59.9611 L46.6351,28.9247 L83.8506,24.8889 L92.0518,65.194 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="1.00" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M42,88 L22,42 L62,20 L88,48 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.86" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M36.735,84.6262 L21.9704,38.2655 L62.7384,20.9795 L85.0674,50.5621 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.73" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M31.8235,81.0187 L22.1558,34.8703 L63.1608,22.2209 L81.7736,52.9394 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.59" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M27.2816,77.2243 L22.5115,31.8289 L63.2469,23.6811 L78.1499,55.0965 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.45" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M23.1196,73.2904 L22.9923,29.15 L62.9816,25.3154 L74.231,57.0025 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.32" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M19.3422,69.2647 L23.5531,26.8373 L62.3556,27.0783 L70.0545,58.6311 z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FF00FF" android:strokeAlpha="0.18" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M15.9482,65.194 L24.1494,24.8889 L61.3649,28.9247 L65.66,59.9611 z"/>
+</vector>

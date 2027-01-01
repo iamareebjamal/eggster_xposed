@@ -5,14 +5,14 @@
     <item
             android:id="@+id/egg"
             android:icon="@drawable/ic_egg"
-            android:title="About Phone"
+            android:title="@string/menu_about_phone"
             app:showAsAction="always"/>
     <item
             android:id="@+id/licences"
-            android:title="Licences"
+            android:title="@string/menu_licences"
             app:showAsAction="never"/>
     <item
             android:id="@+id/about"
-            android:title="About"
+            android:title="@string/menu_about"
             app:showAsAction="never"/>
 </menu>

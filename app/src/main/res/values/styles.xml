@@ -1,12 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
     <style name="AppTheme.Launcher">
         <item name="android:windowBackground">@drawable/launch_screen</item>
     </style>
 
-    <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat">
-        <!-- Customize your theme here. -->
         <item name="android:windowBackground">@color/blue_grey</item>
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -15,10 +14,9 @@
 
     <style name="AppTheme.Dialog" parent="Theme.AppCompat.Light.DarkActionBar"/>
 
-    <style name="Theme.Wallpaper" parent="android:Theme.Wallpaper.NoTitleBar">
-    </style>
+    <style name="Theme.Wallpaper" parent="android:Theme.Wallpaper.NoTitleBar" />
 
-    <style name="AppTheme.NoActionBar">
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
@@ -27,4 +25,196 @@
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
 
+    <!-- Gingerbread (Android 2.3) -->
+    <style name="AppTheme.NoActionBar.Gingerbread" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF1A1A1A</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FFFF9C00</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FFFF9C00</item>
+        <item name="colorControlHighlight">#33FF9C00</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:listDivider">@drawable/gb_divider</item>
+        <item name="android:alertDialogTheme">@style/GingerbreadDialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.Button.Gingerbread</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.CheckBox.Gingerbread</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.RadioButton.Gingerbread</item>
+        <item name="editTextStyle">@style/Widget.Eggster.EditText.Gingerbread</item>
+        <item name="switchStyle">@style/Widget.Eggster.Switch.Gingerbread</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="GingerbreadDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/gb_dialog_bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">#FFFF9C00</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FFFF9C00</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/gb_radio</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.Button.Gingerbread.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.Button.Gingerbread.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.Button.Gingerbread.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Gingerbread.Dialog</item>
+    </style>
+
+    <style name="Widget.Eggster.Button.Gingerbread" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/gb_btn</item>
+        <item name="android:textColor">#FF222222</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.Button.Gingerbread.Dialog" parent="Widget.Eggster.Button.Gingerbread">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:minWidth">64dp</item>
+    </style>
+
+    <style name="Widget.Eggster.CheckBox.Gingerbread" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/gb_checkbox</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.RadioButton.Gingerbread" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/gb_radio</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.EditText.Gingerbread" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/gb_edittext</item>
+        <item name="android:textColor">#FF222222</item>
+        <item name="android:textColorHint">#FF888888</item>
+    </style>
+
+    <style name="Widget.Eggster.Switch.Gingerbread" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/gb_switch_track</item>
+        <item name="android:thumb">@drawable/gb_switch_thumb</item>
+    </style>
+
+    <!-- Holo (Android 4.x) -->
+    <style name="AppTheme.NoActionBar.Holo" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF111111</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="colorControlHighlight">#3333B5E5</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:listDivider">@drawable/holo_list_divider</item>
+        <item name="android:alertDialogTheme">@style/HoloDialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.Button.Holo</item>
+        <item name="switchStyle">@style/Widget.Eggster.Switch.Holo</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="HoloDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/holo_dialog_panel</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorPrimary">#FF33B5E5</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FF9A9A9A</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/holo_radio_selector</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+    </style>
+
+    <style name="Widget.Eggster.Button.Holo" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/holo_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
+
+    <style name="Widget.Eggster.Button.Holo.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">#FF33B5E5</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Eggster.Switch.Holo" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/holo_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+    </style>
+<!-- Material You (Android 12+) -->
+    <style name="AppTheme.NoActionBar.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- Candy Cane -->
+    <style name="Widget.Eggster.Button.Candy" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/candy_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
+
+    <style name="Widget.Eggster.Switch.Candy" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/candy_switch_track</item>
+        <item name="android:thumb">@drawable/candy_switch_thumb</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar.Candycane" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF9F5</item>
+        <item name="colorPrimary">#D32F2F</item>
+        <item name="colorPrimaryDark">#B71C1C</item>
+        <item name="colorAccent">#D32F2F</item>
+        <item name="colorControlNormal">#C0A0A0</item>
+        <item name="colorControlActivated">#D32F2F</item>
+        <item name="colorControlHighlight">#30D32F2F</item>
+        <item name="android:textColorPrimary">#FF2A1A1A</item>
+        <item name="android:textColorSecondary">#FF6D4C4C</item>
+        <item name="android:textColorHint">#FFA08888</item>
+        <item name="buttonStyle">@style/Widget.Eggster.Button.Candy</item>
+        <item name="switchStyle">@style/Widget.Eggster.Switch.Candy</item>
+        <item name="android:listDivider">@drawable/candy_divider</item>
+        <item name="android:statusBarColor">#FFB71C1C</item>
+        <item name="android:navigationBarColor">#FFB71C1C</item>
+    </style>
+
+
+    <style name="ThemeOverlay.Eggster.Popup.Holo" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="android:colorBackground">#FF222222</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:popupBackground">@drawable/holo_popup_bg</item>
+    
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.Popup.Holo.Large</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.Popup.Holo.Small</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.Popup.Holo.Large</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.Popup.Holo.Small</item>
+</style>
+
+    <style name="TextAppearance.Eggster.Popup.Holo" parent="TextAppearance.AppCompat">
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <style name="TextAppearance.Eggster.Popup.Holo.Large" parent="TextAppearance.AppCompat">
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.Eggster.Popup.Holo.Small" parent="TextAppearance.AppCompat">
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 </resources>

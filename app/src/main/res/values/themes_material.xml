@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Original Material Design ("Paper", Android 5.x). Deliberately uses AppCompat, not Material Components. -->
+    <style name="Theme.Eggster.Material" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/paper_background</item>
+        <item name="colorPrimary">@color/paper_primary</item>
+        <item name="colorPrimaryDark">@color/paper_primary_dark</item>
+        <item name="colorAccent">@color/paper_accent</item>
+        <item name="colorControlNormal">#B3FFFFFF</item>
+        <item name="colorControlActivated">@color/paper_accent</item>
+        <item name="colorControlHighlight">@color/paper_ripple</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#B3FFFFFF</item>
+        <item name="android:textColorHint">#80FFFFFF</item>
+        <item name="android:listDivider">@drawable/paper_divider</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.Material.Dialog</item>
+        <item name="android:statusBarColor">@color/paper_primary_dark</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="Theme.Eggster.Material.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/paper_dialog_bg</item>
+        <item name="android:windowElevation">24dp</item>
+        <item name="colorAccent">@color/paper_accent</item>
+        <item name="colorControlNormal">#B3FFFFFF</item>
+        <item name="colorControlActivated">@color/paper_accent</item>
+        <item name="colorControlHighlight">@color/paper_ripple</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#B3FFFFFF</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.Material.Button.Borderless</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.Material.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.Material.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Material.Button.Borderless</item>
+    </style>
+
+    <style name="Widget.Eggster.Material.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">@color/paper_accent</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

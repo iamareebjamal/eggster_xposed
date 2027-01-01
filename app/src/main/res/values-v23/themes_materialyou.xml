@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        API 23+ light window chrome: windowLightStatusBar is supported, so the status
+        bar can use the light surface with dark icons. Navigation bar icons still need
+        API 27 windowLightNavigationBar, so the navigation bar stays dark here.
+    -->
+    <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorOnSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Dark mode variant of Theme.Eggster.MaterialYou. The palette itself lives in
+        values-night/colors_m3.xml and the shared Base.Theme.Eggster.MaterialYou style;
+        this only switches the system bar icon polarity to light-on-dark.
+    -->
+    <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

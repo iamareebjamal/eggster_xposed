@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_row">Язык заставок: %1$s</string>
+    <string name="lang_toast">Язык: %1$s</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="lang_dialog_title">Язык заставок</string>
+    <string name="contact_source_fork">Исходный код (этот форк)</string>
+    <string name="contact_website">Сайт (Boffy)</string>
+    <string name="contact_original">Оригинальный проект</string>
+    <string name="contact_xda">XDA (оригинальная тема)</string>
+</resources>

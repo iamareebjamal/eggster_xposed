@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recreation: narrow rectangular thumb. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <size android:width="20dp" android:height="26dp"/>
+            <solid android:color="#FF00B4FF"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="20dp" android:height="26dp"/>
+            <solid android:color="#FF8A8A8A"/>
+        </shape>
+    </item>
+</selector>

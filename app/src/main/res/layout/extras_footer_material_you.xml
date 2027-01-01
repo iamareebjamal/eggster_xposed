@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="24dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
+        android:paddingBottom="8dp"
+        android:text="@string/extras_title"
+        android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.SectionHeader"/>
+
+    <!-- LineageOS egg -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/extras_lineage"
+        style="@style/Widget.Eggster.MaterialYou.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/extras_lineage_image"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/m3_icon_bg"
+                android:contentDescription="@string/extras_lineage_title"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_lineage"/>
+
+            <TextView
+                android:id="@+id/extras_lineage_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginLeft="16dp"
+                android:layout_weight="1"
+                android:text="@string/extras_lineage_title"
+                android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.CardTitle"/>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/extras_lineage_select"
+                style="@style/Widget.Eggster.MaterialYou.Switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"/>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Screensavers -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/extras_screensavers"
+        style="@style/Widget.Eggster.MaterialYou.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/extras_screensavers_image"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/m3_icon_bg"
+                android:contentDescription="@string/extras_screensavers_title"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo_screensavers"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginLeft="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/extras_screensavers_title_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/extras_screensavers_title"
+                    android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.CardTitle"/>
+
+                <TextView
+                    android:id="@+id/extras_screensavers_summary_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/extras_screensavers_summary"
+                    android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.Caption"/>
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_m3_chevron_right"
+                android:tint="?attr/colorOnSurfaceVariant"/>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/extras_coming_soon"
+        android:scaleType="fitCenter"
+        android:src="@drawable/extras_coming_soon"/>
+
+</LinearLayout>

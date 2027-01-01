@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.CyanogenMod" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:seekBarStyle">@style/Widget.Eggster.CM.SeekBar</item>
+        <item name="seekBarStyle">@style/Widget.Eggster.CM.SeekBar</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.CM.RadioButton</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.CM.RadioButton</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.CM.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.CM.CheckBox</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF222222</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="colorControlHighlight">#6633B5E5</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:listDivider">@drawable/cm_divider</item>
+        <item name="android:listSelector">@drawable/cm_list_selector</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.CyanogenMod.Dialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.CM.Button</item>
+        <item name="switchStyle">@style/Widget.Eggster.CM.Switch</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="colorControlHighlight">#6633B5E5</item>
+        <item name="android:colorControlHighlight">#6633B5E5</item>
+        <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Eggster.CyanogenMod.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/cm_dialog_bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/holo_radio_selector</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
+    </style>
+
+    <style name="Widget.Eggster.CM.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/holo_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.CM.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">#FF33B5E5</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Eggster.CM.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/holo_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+        <item name="android:background">@null</item>
+</style>
+
+    <style name="Widget.Eggster.CM.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/holo_checkbox_selector</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.CM.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/holo_radio_selector</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.CM.SeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:progressDrawable">@drawable/holo_seekbar_track</item>
+        <item name="android:thumb">@drawable/holo_seekbar_thumb</item>
+        <item name="android:maxHeight">4dp</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:thumbOffset">6dp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+</resources>

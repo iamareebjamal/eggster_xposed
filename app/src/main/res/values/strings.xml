@@ -1,8 +1,37 @@
 <resources>
-    <string name="app_name">Eggster</string>
+    <string name="app_name">EggsterReACTV</string>
     <string name="app_about">Eggster is an Xposed Module that allows you to change your default Easter Egg present
-     in Settings>About Phone to any of the present Official Easter Eggs.\n\nHow to use:\n1. Enable the module in Xposed
-     Settings\n2. Reboot your device\n3. Open the app and choose any Easter Egg\n\nRewritten with love from scratch. Use gently.
-    Be vary of bugs. Report nicely.\n\nDeveloped by iamareebjamal\nIcon by DDRipper\n\nTested by:\nCharsi Babu\nZangetsu\nAndroid-Fany\n
-    Divy Prakash Varshney\nShubham Varshney\nPriya Varshney</string>
+     in Settings>About Phone(software information) to any of the present Official Easter Eggs.\n\nHow to use:\n
+     1. Enable system framework, android easter egg and android system in Xposed/lsposed(vector)\n
+     2. Reboot your device\n
+     3. Open the app and choose any Easter Egg\n
+     4. enjoy :)\n
+     
+     \nBe vary of bugs. Report nicely.\n
+    \nOriginal app by iamareebjamal
+    \nFork by Boffyz (AI-assisted, use gently)
+    \noriginal Icon by DDRipper\n\nTested by:\n no one (if you\'re talking about this fork) since im the only one who tests and compiles it :)</string>
+    <string name="cm_egg_subtitle">Preview this Android Easter egg</string>
+    <string name="cm_subtitle_gb">Android 2.3</string>
+    <string name="cm_subtitle_hc">Android 3.x</string>
+    <string name="cm_subtitle_ics">Android 4.0</string>
+    <string name="cm_subtitle_jb">Android 4.1–4.3</string>
+    <string name="cm_subtitle_kk">Android 4.4</string>
+    <string name="cm_subtitle_l">Android L · Developer Preview</string>
+    <string name="cm_subtitle_lp">Android 5.x</string>
+    <string name="cm_subtitle_mm">Android 6.0</string>
+    <string name="cm_subtitle_n">Android N</string>
+    <string name="cm_subtitle_neko">Android 7.0</string>
+    <string name="cm_subtitle_oreo">Android 8.0</string>
+    <string name="cm_subtitle_oreo81">Android 8.1</string>
+    <string name="cm_subtitle_pie">Android 9.0</string>
+    <string name="cm_subtitle_ten">Android 10</string>
+    <string name="cm_subtitle_eleven">Android 11</string>
+    <string name="cm_subtitle_twelve">Android 12</string>
+    <string name="cm_subtitle_thirteen">Android 13</string>
+    <string name="cm_subtitle_fourteen">Android 14</string>
+    <string name="cm_subtitle_fifteen">Android 15</string>
+    <string name="cm_subtitle_sixteen">Android 16</string>
+    <string name="cm_subtitle_seventeen">Android 17</string>
+    <string name="cm_subtitle_lineage">LineageOS · Custom ROM egg</string>
 </resources>

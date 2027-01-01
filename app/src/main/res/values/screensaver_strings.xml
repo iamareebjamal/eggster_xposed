@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- extras row -->
+    <string name="extras_screensavers_title">Screensavers</string>
+    <string name="extras_screensavers_summary">really cool stuff</string>
+
+    <!-- 3D maze -->
+    <string name="ss_flying_summary">Egg pictures fly toward you through space</string>
+    <string name="ss_maze_name">3D Maze</string>
+    <string name="ss_maze_summary">Walk though a brick maze, with egg pictures along the way</string>
+    <string name="ss_maze_desc">Walk through a maze in first person, like the old Windows screensaver. The pictures you pass are from the app, or your own.</string>
+    <string name="ss_maze_sets_header">Pictures in the maze</string>
+    <string name="ss_maze_speed">Walking speed: %1$d</string>
+    <string name="ss_maze_count">Pictures in the maze: %1$d</string>
+    <string name="ss_maze_picsize">Picture size: %1$d</string>
+    <string name="ss_maze_size_header">Maze size</string>
+    <string name="ss_maze_small">Small</string>
+    <string name="ss_maze_medium">Medium</string>
+    <string name="ss_maze_large">Large</string>
+    <string name="ss_walls_header">Walls</string>
+    <string name="ss_wall_brick">Red bricks</string>
+    <string name="ss_wall_stone">Gray stone</string>
+    <string name="ss_wall_ice">Blue tiles</string>
+    <string name="ss_maze_dream_hint">This opens Android\'s own screensaver settings. Choose 3D Maze (Eggster) there.</string>
+    <string name="ss_maze_dream_label">3D Maze (Eggster)</string>
+
+    <!-- flying through space -->
+    <string name="ss_title">Screensavers</string>
+    <string name="ss_saver_name">Flying Through Space</string>
+    <string name="ss_saver_desc">The classic flying-through-space screensaver, but the stars can be any of the pictures inside this app. Pick what flies, preview it here, then use it as your phone\'s screensaver</string>
+    <string name="ss_sprites_header">What flies</string>
+    <string name="ss_set_dots">Plain dots (the classic stars)</string>
+    <string name="ss_set_custom">My pictures</string>
+    <string name="ss_set_custom_count">My pictures (%1$d)</string>
+    <string name="ss_pictures_button">Add or rotate my own pictures</string>
+    <string name="ss_pictures_title">My pictures</string>
+    <string name="ss_pictures_add">Add pictures</string>
+    <string name="ss_pictures_empty">No pictures yet. Tap Add pictures to choose images from your phone. You can turn each one here so it points the right way.</string>
+    <string name="ss_pictures_added">Added %1$d picture(s)</string>
+    <string name="ss_pictures_failed">Couldn\'t add those pictures</string>
+    <string name="ss_picture_item">Picture %1$d</string>
+    <string name="ss_rotate_left">Rotate left</string>
+    <string name="ss_rotate_right">Rotate right</string>
+    <string name="ss_remove">Remove</string>
+    <string name="ss_set_desserts">Desserts (Android dessert pictures)</string>
+    <string name="ss_set_nyandroid">Nyandroid (ICS android)</string>
+    <string name="ss_set_beans">Jelly bean</string>
+    <string name="ss_set_stars">Stars</string>
+    <string name="ss_set_egglogos">Egg logos (every egg\'s icon)</string>
+    <string name="ss_set_platlogos">Android platform logos</string>
+    <string name="ss_bg_header">Background</string>
+    <string name="ss_bg_black">Black (classic)</string>
+    <string name="ss_bg_space">Deep space</string>
+    <string name="ss_bg_pink">Pink nebula</string>
+    <string name="ss_bg_teal">Teal nebula</string>
+    <string name="ss_bg_custom">My image</string>
+    <string name="ss_bg_choose">Choose my background image</string>
+    <string name="ss_bg_failed">Couldn\'t use that image</string>
+    <string name="ss_settings_header">Settings</string>
+    <string name="ss_speed">Speed: %1$d</string>
+    <string name="ss_count">Pictures on screen: %1$d</string>
+    <string name="ss_size">Size: %1$d</string>
+    <string name="ss_angle">Picture angle: %1$d°</string>
+    <string name="ss_spin">Spin the pictures</string>
+    <string name="ss_rot_speed">Spin speed: %1$d</string>
+    <string name="ss_dir_mixed">Mixed directions</string>
+    <string name="ss_dir_cw">Clockwise</string>
+    <string name="ss_dir_ccw">Counter-clockwise</string>
+    <string name="ss_tumble">3D tumble (flip like Flying Windows)</string>
+    <string name="ss_preview_button">Preview full screen</string>
+    <string name="ss_dream_button">Use as my phone\'s screensaver</string>
+    <string name="ss_dream_hint">This opens Android\'s own screensaver settings. Choose Flying Through Space (Eggster) there.</string>
+    <string name="ss_more_soon">🌌</string>
+    <string name="ss_dream_missing">This phone has no screensaver settings page :(</string>
+
+    <!-- mystify -->
+    <string name="ss_dream_label">Flying Through Space (Eggster)</string>
+    <string name="ss_mystify_name">Mystify</string>
+    <string name="ss_mystify_summary">Classic bouncing lines with fading trails</string>
+    <string name="ss_mystify_desc">Recreates the classic Mystify screensaver: colourful polygons bounce around and leave fading trails.</string>
+    <string name="ss_mystify_speed">Speed: %1$d</string>
+    <string name="ss_mystify_shapes">Shapes: %1$d</string>
+    <string name="ss_mystify_trail">Trail length: %1$d</string>
+    <string name="ss_mystify_palette_header">Colours</string>
+    <string name="ss_mystify_palette_classic">Classic (cyan &amp; magenta)</string>
+    <string name="ss_mystify_palette_terminal">Terminal green</string>
+    <string name="ss_mystify_palette_fire">Fire (orange &amp; yellow)</string>
+    <string name="ss_mystify_palette_rainbow">Rainbow</string>
+    <string name="ss_dream_unavailable">Could not open screen saver settings :(</string>
+    <string name="ss_mystify_fps">Frame rate: %1$d fps</string>
+
+    <!-- 3D flower box -->
+    <string name="ss_flowerbox_name">3D Flower Box</string>
+    <string name="ss_flowerbox_summary">Checkered cube that morphs into a spiky flower</string>
+    <string name="ss_flowerbox_desc">Recreates the classic 3D Flower Box screensaver: a tumbling checkered cube that morphs into a cube and blooms into petals, with cycling colours.</string>
+    <string name="ss_flowerbox_speed">Speed: %1$d</string>
+    <string name="ss_flowerbox_fps">Frame rate: %1$d fps</string>
+    <string name="ss_flowerbox_bloom">Bloom amount: %1$d</string>
+    <string name="ss_flowerbox_color">Colour speed: %1$d</string>
+    <string name="ss_flowerbox_morph">Morph speed: %1$d</string>
+    <string name="ss_flowerbox_size">Size: %1$d%%</string>
+    <string name="ss_gears_name">Colored Gears</string>
+    <string name="ss_gears_summary">Interlocking 3D gears in classic colours (OpenGL)</string>
+    <string name="ss_gears_desc">An OpenGL ES recreation of the classic "Gears" demo: three interlocking 3D gears in red, green and blue, slowly orbiting.</string>
+    <string name="ss_gears_speed">Rotation speed: %1$d</string>
+    <string name="ss_gears_fps">Frame rate: %1$d fps</string>
+    <string name="ss_gears_size">Size: %1$d%%</string>
+    <string name="ss_gears_color">Colour cycle: %1$d</string>
+</resources>

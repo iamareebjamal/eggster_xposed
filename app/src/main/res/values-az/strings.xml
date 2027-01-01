@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_about">Eggster — Parametrlər > Telefon haqqında (proqram məlumatı) bölməsindəki standart Easter Egg-i mövcud rəsmi Easter Egg-lərdən hər hansı biri ilə əvəz etməyə imkan verən Xposed moduludur.\n
+\nİstifadə qaydası:
+\n 1. Xposed/LSPosed (Vector) daxilində System Framework, Android Easter Egg və Android System-i aktiv edin
+\n 2. Cihazı yenidən başladın
+\n 3. Tətbiqi açın və istənilən Easter Egg-i seçin
+\n 4. Zövq alın :)\n 
+
+\nXətalardan ehtiyatlı olun. Mehribanlıqla bildirin.\n 
+
+\nOrijinal tətbiq: iamareebjamal 
+\nFork: Boffyz (süni intellektin köməyi ilə, ehtiyatla istifadə edin) 
+
+\nOrijinal ikon: DDRipper\n
+
+\nTest edənlər:\n heç kim (bu fork haqqında danışırıqsa), çünki onu yalnız mən test edib və tərtib edirəm :)</string>
+</resources>

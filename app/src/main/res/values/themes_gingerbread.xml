@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.Gingerbread" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF1A1A1A</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FFFF9C00</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FFFF9C00</item>
+        <item name="colorControlHighlight">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:listDivider">@drawable/gb_divider</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.Gingerbread.Dialog</item>
+                <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:buttonStyle">@style/Widget.Eggster.GB.Button</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.GB.CheckBox</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.GB.RadioButton</item>
+        <item name="android:editTextStyle">@style/Widget.Eggster.GB.EditText</item>
+        <item name="android:seekBarStyle">@style/Widget.Eggster.GB.SeekBar</item>
+        <item name="android:switchStyle">@style/Widget.Eggster.GB.Switch</item>
+        <item name="buttonStyle">@style/Widget.Eggster.GB.Button</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.GB.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.GB.RadioButton</item>
+        <item name="editTextStyle">@style/Widget.Eggster.GB.EditText</item>
+        <item name="seekBarStyle">@style/Widget.Eggster.GB.SeekBar</item>
+        <item name="switchStyle">@style/Widget.Eggster.GB.Switch</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="Theme.Eggster.Gingerbread.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/gb_dialog_bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">#FFFF9C00</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FFFF9C00</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/gb_radio</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.GB.Button.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.GB.Button.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.GB.Button.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.GB.Button.Dialog</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/gb_btn</item>
+        <item name="android:textColor">#FF222222</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.Button.Dialog" parent="Widget.Eggster.GB.Button">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:minWidth">64dp</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
+        <item name="android:button">@drawable/gb_checkbox</item>
+        <item name="buttonCompat">@drawable/gb_checkbox</item>
+        <item name="buttonTint">@null</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
+        <item name="android:button">@drawable/gb_radio</item>
+        <item name="buttonCompat">@drawable/gb_radio</item>
+        <item name="buttonTint">@null</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/gb_edittext</item>
+        <item name="android:textColor">#FF222222</item>
+        <item name="android:textColorHint">#FF888888</item>
+    </style>
+
+    <style name="Widget.Eggster.GB.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
+        <item name="android:track">@drawable/gb_switch_track</item>
+        <item name="android:thumb">@drawable/gb_switch_thumb</item>
+    </style>
+
+    <!-- Slider: Gingerbread "scrubber" look (recreated; the AOSP scrubber_*.png assets are not in this project). -->
+    <style name="Widget.Eggster.GB.SeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:background">@null</item>
+        <item name="android:progressDrawable">@drawable/gb_seekbar_progress</item>
+        <item name="android:thumb">@drawable/gb_seekbar_thumb</item>
+        <item name="android:minHeight">20dp</item>
+        <item name="android:maxHeight">20dp</item>
+        <item name="android:thumbOffset">10dp</item>
+        <item name="android:splitTrack">false</item>
+    </style>
+</resources>

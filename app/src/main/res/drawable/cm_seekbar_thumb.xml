@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recreation of the Holo scrubber thumb: cyan dot, translucent halo while pressed. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><layer-list>
+        <item><shape android:shape="oval"><size android:width="32dp" android:height="32dp"/><solid android:color="#4D00B4FF"/></shape></item>
+        <item><inset android:inset="8dp"><shape android:shape="oval"><size android:width="16dp" android:height="16dp"/><solid android:color="#FF00B4FF"/></shape></inset></item>
+    </layer-list></item>
+    <item><inset android:inset="8dp"><shape android:shape="oval"><size android:width="16dp" android:height="16dp"/><solid android:color="#FF00B4FF"/></shape></inset></item>
+</selector>

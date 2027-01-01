@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_row">Dil: %1$s</string>
+    <string name="lang_toast">Dil: %1$s</string>
+    <string name="lang_system">Sistem dili</string>
+    <string name="lang_dialog_title">dil</string>
+    <string name="contact_source_fork">Mənbə kodu</string>
+    <string name="contact_website">mənim vebsaytım :3</string>
+    <string name="contact_original">Orijinal layihə</string>
+    <string name="contact_xda">XDA (orijinal mövzu)</string>
+</resources>

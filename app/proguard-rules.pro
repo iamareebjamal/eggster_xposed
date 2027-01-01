@@ -16,10 +16,10 @@
 #   public *;
 #}
 
--keep class areeb.xposed.eggster.preferences.PreferenceManager{
+-keep class Boffyz.xposed.EggsterReACTV.preferences.PreferenceManager{
     public static boolean isModuleActive();
 }
 
--keep class areeb.xposed.eggster.EggsPoached {
+-keep class Boffyz.xposed.EggsterReACTV.EggsPoached {
     public *;
 }

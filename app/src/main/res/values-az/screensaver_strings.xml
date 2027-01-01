@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- necəsən? :3 -->
+<!-- ana ekran -->
+    <string name="extras_screensavers_title">Ekran qoruyucular</string>
+    <string name="extras_screensavers_summary">qəşəng şeylər</string>
+<!-- kosmosda uçuş -->
+    <string name="ss_flying_summary">Şəkillər kosmosda sizə doğru uçur</string>
+
+    <string name="ss_title">Ekran qoruyucular</string>
+    <string name="ss_saver_name">Kosmosda uçuş</string>
+    <string name="ss_saver_desc">Klassik «kosmosda uçuş» ekran qoruyucusu, ancaq ulduzlar əvəzinə bu tətbiqdəki istənilən şəkillər uça bilər. Nəyin uçacağını seçin, burada önizləyin, sonra telefonunuzun ekran qoruyucusu kimi istifadə edin.</string>
+    <string name="ss_sprites_header">Nə uçur</string>
+    <string name="ss_set_dots">Sadə nöqtələr (klassik ulduzlar)</string>
+    <string name="ss_set_custom">Mənim şəkillərim</string>
+    <string name="ss_set_custom_count">Mənim şəkillərim (%1$d)</string>
+    <string name="ss_pictures_button">Öz şəkillərimi əlavə et və ya çevir</string>
+    <string name="ss_pictures_title">Mənim şəkillərim</string>
+    <string name="ss_pictures_add">Şəkil əlavə et</string>
+    <string name="ss_pictures_empty">Hələ şəkil yoxdur. Telefondan şəkil seçmək üçün «Şəkil əlavə et» düyməsinə toxunun. Burada hər birini düzgün istiqamətə çevirə bilərsiniz.</string>
+    <string name="ss_pictures_added">Əlavə edilən şəkil sayı: %1$d</string>
+    <string name="ss_pictures_failed">Bu şəkilləri əlavə etmək alınmadı</string>
+    <string name="ss_picture_item">Şəkil %1$d</string>
+    <string name="ss_rotate_left">Sola çevir</string>
+    <string name="ss_rotate_right">Sağa çevir</string>
+    <string name="ss_remove">Sil</string>
+    <string name="ss_set_desserts">Desertlər (Android desert şəkilləri)</string>
+    <string name="ss_set_nyandroid">Nyandroid (ICS android)</string>
+    <string name="ss_set_beans">JellyBean</string>
+    <string name="ss_set_stars">Ulduzlar</string>
+    <string name="ss_set_egglogos">Easter Egg loqoları (hər birinin ikonu)</string>
+    <string name="ss_set_platlogos">Android platforma loqoları</string>
+    <string name="ss_bg_header">Fon</string>
+    <string name="ss_bg_black">Qara (klassik)</string>
+    <string name="ss_bg_space">Dərin kosmos</string>
+    <string name="ss_bg_pink">Çəhrayı dumanlıq</string>
+    <string name="ss_bg_teal">Firuzəyi dumanlıq</string>
+    <string name="ss_bg_custom">Mənim şəklim</string>
+    <string name="ss_bg_choose">Öz fon şəklimi seç</string>
+    <string name="ss_bg_failed">Bu şəkildən istifadə etmək alınmadı</string>
+    <string name="ss_settings_header">Ayarlar</string>
+    <string name="ss_speed">Sürət: %1$d</string>
+    <string name="ss_count">Ekrandakı şəkil sayı: %1$d</string>
+    <string name="ss_size">Ölçü: %1$d</string>
+    <string name="ss_angle">Şəkil bucağı: %1$d°</string>
+    <string name="ss_spin">Şəkilləri fırlat</string>
+    <string name="ss_rot_speed">Fırlanma sürəti: %1$d</string>
+    <string name="ss_dir_mixed">Qarışıq istiqamətlər</string>
+    <string name="ss_dir_cw">Saat əqrəbi istiqamətində</string>
+    <string name="ss_dir_ccw">Saat əqrəbinin əksinə</string>
+    <string name="ss_tumble">3D fırlanma (Flying Windows kimi çevrilmə)</string>
+    <string name="ss_preview_button">Tam ekranda önizləmə</string>
+    <string name="ss_dream_button">Telefonun ekran qoruyucusu kimi istifadə et</string>
+    <string name="ss_dream_hint">Android-in öz ekran qoruyucu ayarları açılacaq. Orada «Kosmosda uçuş (Eggster)» seçin.</string>
+    <string name="ss_dream_missing">Bu telefonda ekran qoruyucu ayarları səhifəsi yoxdur.</string>
+    <string name="ss_more_soon">🇦🇿</string>
+    <string name="ss_dream_label">Kosmosda uçuş (Eggster)</string>
+
+    <string name="ss_maze_name">3D Labirint</string>
+    <string name="ss_maze_summary">Labirintdə gəzinti, yol boyu şəkillərlə</string>
+    
+    <string name="ss_maze_desc">Köhnə Windows ekran qoruyucusu kimi, labirintdə birinci şəxsin gözü ilə gəzin. Rastlaşdığınız şəkillər tətbiqdən və ya sizin öz şəkillərinizdir.</string>
+    <string name="ss_maze_sets_header">Labirintdəki şəkillər</string>
+    <string name="ss_maze_speed">Yeriş sürəti: %1$d</string>
+    <string name="ss_maze_count">Labirintdə şəkil sayı: %1$d</string>
+    <string name="ss_maze_picsize">Şəkil ölçüsü: %1$d</string>
+    <string name="ss_maze_size_header">Labirintin ölçüsü</string>
+    <string name="ss_maze_small">Kiçik</string>
+    <string name="ss_maze_medium">Orta</string>
+    <string name="ss_maze_large">Böyük</string>
+    <string name="ss_walls_header">Divarlar</string>
+    <string name="ss_wall_brick">Qırmızı kərpic</string>
+    <string name="ss_wall_stone">Boz daş</string>
+    <string name="ss_wall_ice">Mavi plitə</string>
+    <string name="ss_maze_dream_hint">Android-in öz ekran qoruyucu ayarları açılacaq. Orada «3D Labirint (Eggster)» seçin.</string>
+    <string name="ss_maze_dream_label">3D Labirint (Eggster)</string>
+    
+</resources>

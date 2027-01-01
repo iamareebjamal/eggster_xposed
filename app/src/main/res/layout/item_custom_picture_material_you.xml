@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Eggster.MaterialYou.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/picture_thumb"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/m3_thumb_bg"
+            android:clipToOutline="true"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"/>
+
+        <TextView
+            android:id="@+id/picture_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.Eggster.MaterialYou.CardTitle"
+            android:textColor="?attr/colorOnSurface"/>
+
+        <Button
+            android:id="@+id/picture_rotate_left"
+            style="@style/Widget.Eggster.MaterialYou.Button.IconText"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ss_rotate_left"
+            android:text="↺"/>
+
+        <Button
+            android:id="@+id/picture_rotate_right"
+            style="@style/Widget.Eggster.MaterialYou.Button.IconText"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ss_rotate_right"
+            android:text="↻"/>
+
+        <Button
+            android:id="@+id/picture_remove"
+            style="@style/Widget.Eggster.MaterialYou.Button.IconText.Danger"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ss_remove"
+            android:text="✕"/>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

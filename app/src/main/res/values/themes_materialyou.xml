@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Material You (Material 3) theme.
+
+        Role colors come from @color/m3_* which are resource-qualified in values/ and
+        values-night/, so the same theme base provides a complete light or dark fallback
+        palette. On Android 12+ DynamicColorHelper layers Material's dynamic colour overlay
+        on top; if that palette is missing or fails contrast checks it re-applies
+        ThemeOverlay.Eggster.MaterialYou.Safe, which restores every role explicitly.
+    -->
+    <style name="Base.Theme.Eggster.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary roles -->
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/m3_inverse_primary</item>
+        <item name="colorPrimaryFixed">@color/m3_primary_fixed</item>
+        <item name="colorPrimaryFixedDim">@color/m3_primary_fixed_dim</item>
+        <item name="colorOnPrimaryFixed">@color/m3_on_primary_fixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/m3_on_primary_fixed_variant</item>
+
+        <!-- Secondary roles -->
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSecondaryFixed">@color/m3_secondary_fixed</item>
+        <item name="colorSecondaryFixedDim">@color/m3_secondary_fixed_dim</item>
+        <item name="colorOnSecondaryFixed">@color/m3_on_secondary_fixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/m3_on_secondary_fixed_variant</item>
+
+        <!-- Tertiary roles -->
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/m3_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/m3_on_tertiary_container</item>
+        <item name="colorTertiaryFixed">@color/m3_tertiary_fixed</item>
+        <item name="colorTertiaryFixedDim">@color/m3_tertiary_fixed_dim</item>
+        <item name="colorOnTertiaryFixed">@color/m3_on_tertiary_fixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/m3_on_tertiary_fixed_variant</item>
+
+        <!-- Error roles -->
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+        <item name="colorErrorContainer">@color/m3_error_container</item>
+        <item name="colorOnErrorContainer">@color/m3_on_error_container</item>
+
+        <!-- Surface and background roles -->
+        <item name="android:colorBackground">@color/m3_background</item>
+        <item name="colorOnBackground">@color/m3_on_background</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/m3_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/m3_on_surface_inverse</item>
+        <item name="colorSurfaceBright">@color/m3_surface_bright</item>
+        <item name="colorSurfaceDim">@color/m3_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/m3_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/m3_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+
+        <!-- Outline and scrim -->
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+
+        <!-- Legacy / AppCompat bridges -->
+        <item name="colorAccent">?attr/colorSecondary</item>
+        <item name="colorPrimaryDark">?attr/colorSurface</item>
+        <item name="colorPrimaryVariant">?attr/colorPrimary</item>
+        <item name="colorSecondaryVariant">?attr/colorSecondary</item>
+        <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="colorControlHighlight">@color/m3_ripple</item>
+
+        <!-- Text colors follow the dynamic roles rather than static baseline colors -->
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorTertiary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+        <item name="android:textColorHighlight">@color/m3_ripple</item>
+        <item name="android:textColorAlertDialogListItem">?attr/colorOnSurface</item>
+        <item name="android:textColorPrimaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorSecondaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorTertiaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorHintInverse">?attr/colorOnSurfaceInverse</item>
+
+        <!-- M3 type scale rendered with the system sans-serif family -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Eggster.MaterialYou.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Eggster.MaterialYou.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Eggster.MaterialYou.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Eggster.MaterialYou.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Eggster.MaterialYou.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Eggster.MaterialYou.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Eggster.MaterialYou.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Eggster.MaterialYou.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Eggster.MaterialYou.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Eggster.MaterialYou.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Eggster.MaterialYou.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Eggster.MaterialYou.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Eggster.MaterialYou.LabelSmall</item>
+
+        <item name="android:textAppearance">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceSmall">@style/TextAppearance.Eggster.MaterialYou.BodySmall</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceButton">@style/TextAppearance.Eggster.MaterialYou.LabelLarge</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Eggster.MaterialYou.TitleMedium</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="android:textAppearanceListItemSecondary">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="textAppearanceListItem">@style/TextAppearance.Eggster.MaterialYou.TitleMedium</item>
+        <item name="textAppearanceListItemSmall">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="textAppearanceListItemSecondary">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+
+        <!-- Component styles -->
+        <item name="buttonStyle">@style/Widget.Eggster.MaterialYou.Button</item>
+        <item name="materialButtonStyle">@style/Widget.Eggster.MaterialYou.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Eggster.MaterialYou.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.Eggster.MaterialYou.Button.Text</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.MaterialYou.RadioButton</item>
+        <item name="switchStyle">@style/Widget.Material3.CompoundButton.Switch</item>
+        <item name="materialSwitchStyle">@style/Widget.Eggster.MaterialYou.Switch</item>
+        <item name="seekBarStyle">@style/Widget.Eggster.MaterialYou.SeekBar</item>
+        <item name="editTextStyle">@style/Widget.Eggster.MaterialYou.EditText</item>
+        <item name="textInputStyle">@style/Widget.Eggster.MaterialYou.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.Eggster.MaterialYou.Card</item>
+        <item name="toolbarStyle">@style/Widget.Eggster.MaterialYou.Toolbar</item>
+        <item name="actionBarPopupTheme">@style/ThemeOverlay.Eggster.MaterialYou.Popup</item>
+
+        <!-- Window chrome -->
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+
+    <!--
+        Default (API 21-22) light window chrome. Light system bar icons need API 23
+        (status) / API 27 (navigation), so pre-23 builds use dark bars and let the
+        version-qualified variants switch to the light surface + dark icons.
+        values-night overrides this with dark surface bars and light icons.
+    -->
+    <style name="Theme.Eggster.MaterialYou" parent="Base.Theme.Eggster.MaterialYou">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="android:statusBarColor">?attr/colorOnSurface</item>
+        <item name="android:navigationBarColor">?attr/colorOnSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <!--
+        Full explicit fallback palette. Applied after a broken/partial dynamic overlay to
+        restore every M3 role, text colour, window background and system bar colour.
+        Colors come from @color/m3_* so this single overlay covers both day and night.
+    -->
+    <style name="ThemeOverlay.Eggster.MaterialYou.Safe" parent="">
+        <item name="colorControlHighlight">@color/m3_color_control_highlight</item>
+        <item name="colorControlActivated">@color/m3_color_control_activated</item>
+        <item name="colorControlNormal">@color/m3_color_control_normal</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.MaterialYou.CheckBox</item>
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/m3_inverse_primary</item>
+        <item name="colorPrimaryFixed">@color/m3_primary_fixed</item>
+        <item name="colorPrimaryFixedDim">@color/m3_primary_fixed_dim</item>
+        <item name="colorOnPrimaryFixed">@color/m3_on_primary_fixed</item>
+        <item name="colorOnPrimaryFixedVariant">@color/m3_on_primary_fixed_variant</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSecondaryFixed">@color/m3_secondary_fixed</item>
+        <item name="colorSecondaryFixedDim">@color/m3_secondary_fixed_dim</item>
+        <item name="colorOnSecondaryFixed">@color/m3_on_secondary_fixed</item>
+        <item name="colorOnSecondaryFixedVariant">@color/m3_on_secondary_fixed_variant</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/m3_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/m3_on_tertiary_container</item>
+        <item name="colorTertiaryFixed">@color/m3_tertiary_fixed</item>
+        <item name="colorTertiaryFixedDim">@color/m3_tertiary_fixed_dim</item>
+        <item name="colorOnTertiaryFixed">@color/m3_on_tertiary_fixed</item>
+        <item name="colorOnTertiaryFixedVariant">@color/m3_on_tertiary_fixed_variant</item>
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+        <item name="colorErrorContainer">@color/m3_error_container</item>
+        <item name="colorOnErrorContainer">@color/m3_on_error_container</item>
+        <item name="android:colorBackground">@color/m3_background</item>
+        <item name="colorOnBackground">@color/m3_on_background</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/m3_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/m3_on_surface_inverse</item>
+        <item name="colorSurfaceBright">@color/m3_surface_bright</item>
+        <item name="colorSurfaceDim">@color/m3_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/m3_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/m3_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="colorAccent">?attr/colorSecondary</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorTertiary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?attr/colorPrimary</item>
+        <item name="android:textColorHighlight">@color/m3_ripple</item>
+        <item name="android:textColorAlertDialogListItem">?attr/colorOnSurface</item>
+        <item name="android:textColorPrimaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorSecondaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorTertiaryInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:textColorHintInverse">?attr/colorOnSurfaceInverse</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+</resources>

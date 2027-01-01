@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.iOS7Dark" parent="Theme.AppCompat.NoActionBar">        <item name="seekBarStyle">@style/Widget.Eggster.iOS7Dark.SeekBar</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.iOS7Dark.RadioButton</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.iOS7Dark.CheckBox</item>
+        <item name="android:seekBarStyle">@style/Widget.Eggster.iOS7Dark.SeekBar</item>
+
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF1C1C1E</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF0A84FF</item>
+        <item name="colorControlNormal">#FF8E8E93</item>
+        <item name="colorControlActivated">#FF0A84FF</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FF8E8E93</item>
+        <item name="android:textColorHint">#FF636366</item>
+        <item name="android:listDivider">@drawable/ios7_dark_divider</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.iOS7Dark.Dialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.iOS7Dark.Button</item>
+        <item name="switchStyle">@style/Widget.Eggster.iOS7Dark.Switch</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF1C1C1E</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Eggster.iOS7</item>
+        <item name="colorControlHighlight">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Eggster.iOS7Dark.Dialog" parent="Theme.AppCompat.Dialog.Alert">        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="colorControlHighlight">@android:color/transparent</item>
+
+        <item name="android:windowBackground">@drawable/ios7_dark_dialog_bg</item>
+        <item name="colorAccent">#FF0A84FF</item>
+        <item name="colorControlNormal">#FF8E8E93</item>
+        <item name="colorControlActivated">#FF0A84FF</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FF8E8E93</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.iOS7Dark.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.iOS7Dark.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.iOS7Dark.DialogButton</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.iOS7Dark.DialogButton</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS7Dark.Button" parent="Widget.AppCompat.Button">        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
+
+        <item name="android:background">@drawable/ios7_dark_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS7Dark.DialogButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">#FF0A84FF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS7Dark.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/ios7_switch_track</item>
+        <item name="android:thumb">@drawable/ios7_switch_thumb</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS7Dark.SeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:progressDrawable">@drawable/ios7_dark_seekbar_track</item>
+        <item name="android:thumb">@drawable/ios7_dark_seekbar_thumb</item>
+        <item name="android:maxHeight">4dp</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:thumbOffset">13dp</item>
+        <item name="android:progressTint">@null</item>
+        <item name="android:thumbTint">@null</item>
+            <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+</style>
+    <style name="Widget.Eggster.iOS7Dark.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/ios7_dark_checkbox_selector</item>
+        <item name="buttonTint">@null</item>
+    </style>
+    <style name="Widget.Eggster.iOS7Dark.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/ios7_dark_radio_selector</item>
+        <item name="buttonTint">@null</item>
+    </style>
+</resources>

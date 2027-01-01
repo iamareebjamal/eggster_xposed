@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recreation of the Holo scrubber track: thin bar, cyan progress. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:gravity="center_vertical|fill_horizontal"><shape android:shape="rectangle"><size android:height="3dp"/><solid android:color="#FFC8C8C8"/></shape></item>
+    <item android:id="@android:id/secondaryProgress" android:gravity="center_vertical|fill_horizontal"><clip><shape android:shape="rectangle"><size android:height="3dp"/><solid android:color="#FF99DDF3"/></shape></clip></item>
+    <item android:id="@android:id/progress" android:gravity="center_vertical|fill_horizontal"><clip><shape android:shape="rectangle"><size android:height="3dp"/><solid android:color="#FF33B5E5"/></shape></clip></item>
+</layer-list>

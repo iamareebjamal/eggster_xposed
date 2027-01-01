@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 5.0 "Paper" dark palette. Values follow the Lollipop framework
+         Theme.Material defaults as recalled by the author; NOT yet diffed against
+         frameworks/base/core/res/res/values/colors_material.xml (see THEMES_LICENSES.md). -->
+    <color name="paper_primary">#FF212121</color>
+    <color name="paper_primary_dark">#FF000000</color>
+    <color name="paper_accent">#FF80CBC4</color>
+    <color name="paper_background">#FF303030</color>
+    <color name="paper_dialog_background">#FF424242</color>
+    <color name="paper_divider">#1FFFFFFF</color>
+    <color name="paper_ripple">#33FFFFFF</color>
+</resources>

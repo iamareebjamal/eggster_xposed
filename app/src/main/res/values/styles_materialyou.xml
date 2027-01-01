@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Material You typography: the M3 type scale rendered with the system sans-serif
+        family. Sizes, line heights and letter spacing follow the Material 3 baseline.
+    -->
+    <style name="TextAppearance.Eggster.MaterialYou.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">57sp</item>
+        <item name="android:letterSpacing">-0.0044</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.12</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">45sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.009375</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.00714286</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.03125</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.01785714</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.03333333</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.00714286</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.04166667</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.04545455</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <!-- Semantic text appearances used by the Material You layouts. -->
+    <style name="TextAppearance.Eggster.MaterialYou.ScreenTitle" parent="TextAppearance.Eggster.MaterialYou.HeadlineSmall">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.ScreenDescription" parent="TextAppearance.Eggster.MaterialYou.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.SectionHeader" parent="TextAppearance.Eggster.MaterialYou.TitleSmall">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.ControlLabel" parent="TextAppearance.Eggster.MaterialYou.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.Caption" parent="TextAppearance.Eggster.MaterialYou.BodySmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.CardTitle" parent="TextAppearance.Eggster.MaterialYou.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Eggster.MaterialYou.CardSubtitle" parent="TextAppearance.Eggster.MaterialYou.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Buttons: filled is primary, tonal/outlined are secondary, text is tertiary. -->
+    <style name="Widget.Eggster.MaterialYou.Button" parent="Widget.Material3.Button" />
+    <style name="Widget.Eggster.MaterialYou.Button.Tonal" parent="Widget.Material3.Button.TonalButton" />
+    <style name="Widget.Eggster.MaterialYou.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton" />
+    <style name="Widget.Eggster.MaterialYou.Button.Text" parent="Widget.Material3.Button.TextButton" />
+
+    <!-- Compact text button used for inline icon actions (picture rotate/remove). -->
+    <style name="Widget.Eggster.MaterialYou.Button.IconText" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">40dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.Button.IconText.Danger" parent="Widget.Eggster.MaterialYou.Button.IconText">
+        <item name="android:textColor">?attr/colorError</item>
+    </style>
+
+    <!-- Cards -->
+    <style name="ShapeAppearance.Eggster.MaterialYou.Card" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">20dp</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="shapeAppearance">@style/ShapeAppearance.Eggster.MaterialYou.Card</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">1dp</item>
+    </style>
+    <style name="ShapeAppearance.Eggster.MaterialYou.Preview" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.Card.Preview" parent="Widget.Eggster.MaterialYou.Card">
+        <item name="shapeAppearance">@style/ShapeAppearance.Eggster.MaterialYou.Preview</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Selection controls -->
+    <style name="Widget.Eggster.MaterialYou.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:textAppearance">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="android:textAppearance">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:textAppearance">@style/TextAppearance.Eggster.MaterialYou.BodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- Sliders -->
+    <style name="Widget.Eggster.MaterialYou.SeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressTint">?attr/colorPrimary</item>
+        <item name="android:progressBackgroundTint">?attr/colorSurfaceContainerHighest</item>
+        <item name="android:thumbTint">?attr/colorPrimary</item>
+        <item name="android:splitTrack">false</item>
+    </style>
+
+    <!-- Text fields -->
+    <style name="Widget.Eggster.MaterialYou.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:textAppearance">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:backgroundTint">?attr/colorPrimary</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.Eggster.MaterialYou.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Toolbar: surface container, on-surface title/icons, no elevation. -->
+    <style name="Widget.Eggster.MaterialYou.Toolbar" parent="Widget.Material3.Toolbar.OnSurface">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Eggster.MaterialYou.TitleLarge</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.Eggster.MaterialYou.TitleMedium</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Eggster.MaterialYou.Toolbar</item>
+    </style>
+
+    <!-- Context overlay applied by MaterialToolbar: on-surface icons and menu text. -->
+    <style name="ThemeOverlay.Eggster.MaterialYou.Toolbar" parent="">
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+        <item name="actionMenuTextColor">?attr/colorOnSurface</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="colorControlHighlight">@color/m3_ripple</item>
+    </style>
+
+    <!--
+        Popup overlay: layers on top of the activity theme, so M3 popup styles and
+        dynamic roles are inherited while text/menu colours are mapped to the current
+        (possibly dynamic) roles instead of the base theme's static baseline colours.
+    -->
+    <style name="ThemeOverlay.Eggster.MaterialYou.Popup" parent="">
+        <item name="android:colorBackground">?attr/colorSurfaceContainer</item>
+        <item name="colorSurface">?attr/colorSurfaceContainer</item>
+        <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorTertiary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/TextAppearance.Eggster.MaterialYou.BodyLarge</item>
+    </style>
+</resources>

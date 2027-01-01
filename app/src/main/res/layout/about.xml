@@ -10,7 +10,6 @@
             android:layout_height="wrap_content"
             android:id="@+id/imageView"
             android:layout_gravity="center_horizontal"
-            android:foreground="?attr/selectableItemBackground"
             android:clickable="true"
             android:src="@drawable/splash"/>
 
@@ -46,6 +45,29 @@
                     android:text="@string/app_about"/>
         </LinearLayout>
     </ScrollView>
+
+    <TextView
+            android:id="@+id/languageRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            android:clickable="true"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textSize="14sp"
+            android:textStyle="bold"/>
+
+<TextView
+        android:id="@+id/themeRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary"
+        android:clickable="true"
+        android:gravity="center"
+        android:padding="12dp"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
 
     <LinearLayout
             android:id="@+id/contactPanel"

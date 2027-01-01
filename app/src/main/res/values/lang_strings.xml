@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_row">Language: %1$s</string>
+    <string name="lang_toast">Language: %1$s</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_dialog_title">Language</string>
+    <string name="xposed_not_enabled">Xposed Module isn\'t enabled, click on the icons to preview them</string>
+    <string name="xposed_enable">Enable</string>
+    <string name="no_app_handles">No app can handle it! Oooh!</string>
+    <string name="warn_title">Warning</string>
+    <string name="warn_message">Android N-ify module detected!\n\nEggster is incompatible with above module as they both target modification of Easter Egg and conflicts arise when that happens. And honestly, who loves conflicts? Even more disturbing is the fact the switch turning the Easter Egg modification in N-ify module is currently broken (probably only on Marshmallow because of the incompatibility of XSharedPreferences). So, you\'ll have to DISABLE it completely in order for Eggster to work. Let\'s just cross our fingers and hope the issue resolves soon.</string>
+    <string name="warn_idk">IDK</string>
+    <string name="warn_got_it">Got it!</string>
+    <string name="menu_about_phone">About Phone</string>
+    <string name="menu_licences">Licences</string>
+    <string name="menu_about">About</string>
+    <string name="contact_source_fork">Source Code</string>
+    <string name="contact_website">my website :3</string>
+    <string name="contact_original">fork source</string>
+    <string name="contact_xda">original xda thread</string>
+</resources>

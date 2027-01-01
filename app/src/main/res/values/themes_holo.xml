@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">
+        <item name="switchStyle">@style/Widget.Eggster.Holo.Switch</item>
+        <item name="android:seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
+        <item name="seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>        <item name="popupMenuStyle">@style/Widget.Eggster.PopupMenu.Holo</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Eggster.PopupMenu.Holo</item>
+
+        <item name="android:listSelector">@drawable/holo_list_selector</item>
+        <item name="selectableItemBackground">@drawable/holo_selectable_bg</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
+        <item name="android:selectableItemBackground">@drawable/holo_selectable_bg</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
+        <item name="colorControlHighlight">#6633B5E5</item>
+        <item name="android:colorControlHighlight">#6633B5E5</item>
+        <item name="android:colorPressedHighlight">#FF33B5E5</item>
+        <item name="android:colorLongPressedHighlight">#FF00DDFF</item>
+
+
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="colorPrimary">#FF111111</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FFBEBEBE</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:listDivider">@drawable/holo_list_divider</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.Holo.Dialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.Holo.Button</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="Theme.Eggster.Holo.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/holo_dialog_panel</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorPrimary">#FF33B5E5</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FF9A9A9A</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+        <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/holo_radio_selector</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.Holo.Button.Borderless</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.Holo.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.Holo.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Holo.Button.Borderless</item>
+    </style>
+
+    <style name="Widget.Eggster.Holo.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/holo_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:backgroundTint">@null</item>
+</style>
+
+    <style name="Widget.Eggster.Holo.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">#FF33B5E5</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Eggster.Holo.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/holo_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+        <item name="android:background">@null</item>
+</style>
+
+    <style name="Widget.Eggster.Holo.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/holo_checkbox_selector</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+</style>
+
+    <style name="Widget.Eggster.Holo.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/holo_radio_selector</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="buttonTint">@null</item>
+</style>
+
+    <style name="Widget.Eggster.Holo.SeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:background">@null</item>
+        <item name="android:progressDrawable">@drawable/holo_seekbar_progress</item>
+        <item name="android:thumb">@drawable/holo_seekbar_thumb</item>
+        <item name="android:minHeight">32dp</item>
+        <item name="android:maxHeight">32dp</item>
+        <item name="android:thumbOffset">16dp</item>
+        <item name="android:splitTrack">false</item>
+    </style>
+
+    <style name="Widget.Eggster.PopupMenu.Holo" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/holo_popup_bg</item>
+            <item name="android:itemTextAppearance">@style/TextAppearance.Eggster.Popup.Holo</item>
+</style>
+</resources>

@@ -5,6 +5,12 @@ plugins {
 }
 
 android {
+    sourceSets {
+        main {
+            res.srcDirs = ['src/main/res', 'src/main/res-honeycomb']
+        }
+    }
+
     namespace 'Boffyz.xposed.EggsterReACTV'
     compileSdk 36
 

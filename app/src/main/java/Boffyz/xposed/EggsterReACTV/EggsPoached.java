@@ -30,9 +30,11 @@ public class EggsPoached implements IXposedHookZygoteInit, IXposedHookLoadPackag
 
     @Override
     public void initZygote(StartupParam startupParam) throws Throwable {
+        android.util.Log.i("EggsterReACTV", "[MODULE_LOADED] initZygote");
         XC_MethodHook methodHook = new XC_MethodHook() {
             @Override
             protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+            android.util.Log.i("EggsterReACTV", "[HOOK_INVOKED] " + param.method.getName());
 
                 Activity platLogoActivity = (Activity) param.thisObject;
                 xpref = new XPreferenceManager(platLogoActivity.getApplicationContext());
@@ -68,6 +70,7 @@ public class EggsPoached implements IXposedHookZygoteInit, IXposedHookLoadPackag
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam loadPackageParam) throws Throwable {
+        android.util.Log.i("EggsterReACTV", "[MODULE_LOADED] handleLoadPackage");
         if (loadPackageParam.packageName.equals(PACKAGE_NAME))
             findAndHookMethod(PreferenceManager.class.getName(), loadPackageParam.classLoader,
                     "isModuleActive", XC_MethodReplacement.returnConstant(true));

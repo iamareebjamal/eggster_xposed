@@ -26,4 +26,14 @@ public class XPreferenceManager {
         Egg systemEgg = Egg.getSystemEgg();
         return preferences.getString(PreferenceManager.EGG_NAME, systemEgg == null ? null : systemEgg.getId());
     }
-}
+}public static boolean isLoggingEnable() {
+        try {
+            if (xpref == null) {
+                xpref = new XSharedPreferences(BuildConfig.APPLICATION_ID, PREF_NAME);
+                xpref.makeWorldReadable();
+            }
+            return xpref.getBoolean(KEY_ENABLE_LOGGING, false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }

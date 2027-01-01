@@ -21,6 +21,9 @@ import com.google.android.material.color.MaterialColors;
 
 public final class ThemeManager {
 
+    public static final String HONEYCOMB = "honeycomb";
+
+
     public static final String PREF_NAME = "theme_prefs";
     public static final String KEY_THEME = "theme";
 
@@ -56,7 +59,8 @@ public final class ThemeManager {
                 "iOS 6 Skeuomorphic",
                 "iOS 7 White",
                 "iOS 7 Dark"
-        };
+        ,
+            "Android Honeycomb",};
     }
 
     public static String[] ids() {
@@ -71,7 +75,8 @@ public final class ThemeManager {
                 IOS6,
                 IOS7,
                 IOS7_DARK
-        };
+        ,
+            HONEYCOMB,};
     }
 
     public static String getThemeId(Context context) {
@@ -110,6 +115,10 @@ public final class ThemeManager {
     }
 
     public static void apply(Activity activity) {
+        if (isHoneycomb()) {
+            activity.setTheme(R.style.Theme_Eggster_Honeycomb);
+            return;
+        }
         String id = getThemeId(activity);
         if (GINGERBREAD.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_Gingerbread);
@@ -145,6 +154,10 @@ public final class ThemeManager {
      * in XML. The pre-Lollipop themes had no ripple, so swap it for that theme's own pressed state.
      */
     public static void styleRow(View row) {
+        if (isHoneycomb()) {
+            row.setBackgroundResource(R.drawable.honeycomb_row_selector);
+            return;
+        }
         if (row == null) return;
         String id = getThemeId(row.getContext());
         int selector;
@@ -193,6 +206,10 @@ public final class ThemeManager {
     }
 
     public static void styleToolbar(Toolbar toolbar) {
+        if (isHoneycomb()) {
+            toolbar.setBackgroundResource(R.drawable.honeycomb_ab_background);
+            return;
+        }
         if (toolbar == null) return;
         Context context = toolbar.getContext();
         String id = getThemeId(context);
@@ -510,4 +527,8 @@ public final class ThemeManager {
         row.setMinimumHeight(Math.round(48 * density));
     }
 
+
+    public static boolean isHoneycomb() {
+        return HONEYCOMB.equals(getTheme());
+    }
 }

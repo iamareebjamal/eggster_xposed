@@ -150,16 +150,16 @@ final class ScreensaverSettings {
 
     // ---- Colored Gears (OpenGL)
     static final int GEARS_SPEED_MIN = 1;
-    static final int GEARS_SPEED_MAX = 20;
+    static final int GEARS_SPEED_MAX = 10;
     static final int GEARS_SPEED_DEFAULT = 5;
     static final int GEARS_FPS_MIN = 10;
-    static final int GEARS_FPS_MAX = 60;
+    static final int GEARS_FPS_MAX = 120;
     static final int GEARS_FPS_DEFAULT = 30;
     static final int GEARS_SIZE_MIN = 50;
-    static final int GEARS_SIZE_MAX = 150;
-    static final int GEARS_SIZE_DEFAULT = 100;
+    static final int GEARS_SIZE_MAX = 100;
+    static final int GEARS_SIZE_DEFAULT = 60;
     static final int GEARS_COLOR_MIN = 0;
-    static final int GEARS_COLOR_MAX = 10;
+    static final int GEARS_COLOR_MAX = 20;
     static final int GEARS_COLOR_DEFAULT = 0;
 
 }
